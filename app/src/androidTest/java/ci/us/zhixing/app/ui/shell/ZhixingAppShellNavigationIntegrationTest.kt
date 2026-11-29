@@ -10,7 +10,11 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onChildren
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextInputSelection
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import ci.us.zhixing.app.MainActivity
@@ -75,6 +79,48 @@ class ZhixingAppShellNavigationIntegrationTest {
 
         composeRule.onNodeWithTag("calculator-key-ac").performClick()
         composeRule.onNodeWithText("输入表达式后，结果会显示在这里").assertIsDisplayed()
+    }
+
+    @Test
+    fun calculatorKeypadReplacesTheSelectedExpressionRange() {
+        composeRule.onNode(tab("计算")).performClick()
+        val field = composeRule.onNodeWithTag("calculator-expression-field")
+
+        listOf("1", "2", "3", "4").forEach { digit ->
+            composeRule.onNodeWithTag("calculator-key-digit-$digit").performClick()
+        }
+        field.performTextInputSelection(TextRange(1, 3))
+        composeRule.onNodeWithTag("calculator-key-digit-9").performClick()
+
+        field.assertTextEquals("194")
+    }
+
+    @Test
+    fun systemKeyboardIsAvailableOnlyAfterExplicitRequest() {
+        composeRule.onNode(tab("计算")).performClick()
+        val field = composeRule.onNodeWithTag("calculator-expression-field")
+
+        composeRule.onNodeWithTag("calculator-system-keyboard").assertTextEquals("系统键盘")
+        composeRule.onNodeWithTag("calculator-system-keyboard").performClick()
+        field.performTextInput("12+3")
+        field.assertTextEquals("12+3")
+
+        composeRule.onNodeWithTag("calculator-system-keyboard").assertTextEquals("完成")
+        composeRule.onNodeWithTag("calculator-system-keyboard").performClick()
+        field.assertTextEquals("12+3")
+    }
+
+    @Test
+    fun calculatorSingleLineEditorRetainsTheEntireLongExpression() {
+        composeRule.onNode(tab("计算")).performClick()
+        val field = composeRule.onNodeWithTag("calculator-expression-field")
+        val digits = "12345678901234567890"
+
+        digits.forEach { digit ->
+            composeRule.onNodeWithTag("calculator-key-digit-$digit").performClick()
+        }
+
+        field.assertTextEquals(digits)
     }
 
     @Test
