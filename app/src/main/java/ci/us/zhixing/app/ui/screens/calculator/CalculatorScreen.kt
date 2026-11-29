@@ -10,8 +10,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.Saver
@@ -20,12 +23,18 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -111,6 +120,17 @@ internal fun CalculatorScreen(
         mutableStateOf(CalculatorEditorState())
     }
     var showSubmittedResult by rememberSaveable { mutableStateOf(false) }
+    var showSystemKeyboard by rememberSaveable { mutableStateOf(false) }
+    val keyboardController = LocalSoftwareKeyboardController.current
+    val focusManager = LocalFocusManager.current
+    val expressionFocusRequester = remember { FocusRequester() }
+
+    LaunchedEffect(showSystemKeyboard, keyboardController) {
+        if (showSystemKeyboard) {
+            expressionFocusRequester.requestFocus()
+            keyboardController?.show()
+        }
+    }
     val presentation = remember(editorState.text) {
         CalculatorPresenter.present(editorState.text)
     }
@@ -123,6 +143,12 @@ internal fun CalculatorScreen(
             refractionEnabled = false,
             chromaticDispersionEnabled = false,
         )
+    }
+
+    fun finishSystemKeyboard() {
+        keyboardController?.hide()
+        showSystemKeyboard = false
+        focusManager.clearFocus()
     }
 
     fun dispatch(action: CalculatorEditorAction) {
@@ -211,6 +237,17 @@ internal fun CalculatorScreen(
                         )
                         Spacer(modifier = Modifier.weight(1f))
                         ZhixingButton(
+                            label = if (showSystemKeyboard) "完成" else "系统键盘",
+                            onClick = {
+                                if (showSystemKeyboard) finishSystemKeyboard()
+                                else showSystemKeyboard = true
+                            },
+                            variant = ZhixingButtonVariant.TERTIARY,
+                            modifier = Modifier
+                                .heightIn(min = 40.dp)
+                                .testTag("calculator-system-keyboard"),
+                        )
+                        ZhixingButton(
                             label = "⌫",
                             onClick = { dispatch(CalculatorEditorAction.Backspace) },
                             variant = ZhixingButtonVariant.TERTIARY,
@@ -249,9 +286,17 @@ internal fun CalculatorScreen(
                             },
                             modifier = Modifier
                                 .fillMaxWidth()
+                                .focusRequester(expressionFocusRequester)
                                 .testTag("calculator-expression-field"),
-                            readOnly = true,
+                            readOnly = !showSystemKeyboard,
                             singleLine = true,
+                            keyboardOptions = KeyboardOptions(
+                                keyboardType = KeyboardType.Ascii,
+                                imeAction = ImeAction.Done,
+                            ),
+                            keyboardActions = KeyboardActions(
+                                onDone = { finishSystemKeyboard() },
+                            ),
                             textStyle = TextStyle(
                                 color = ZhixingTheme.colors.onSurface,
                                 fontSize = 27.sp,
@@ -290,6 +335,7 @@ internal fun CalculatorScreen(
                             ZhixingButton(
                                 label = key.label,
                                 onClick = {
+                                    if (showSystemKeyboard) finishSystemKeyboard()
                                     if (key.isEquals) {
                                         showSubmittedResult = editorState.text.isNotBlank()
                                     } else {
