@@ -81,6 +81,59 @@ class ZhixingAppShellNavigationIntegrationTest {
     }
 
     @Test
+    fun calculatorKeypadHasAccessibleLabelsAndComfortableTargetsWithinTheViewport() {
+        composeRule.onNode(tab("计算")).performClick()
+
+        val density = composeRule.activity.resources.displayMetrics.density
+        val minimumTargetPx = 48f * density
+        val viewport = composeRule.onNodeWithTag("calculator-page-scroll-container")
+            .fetchSemanticsNode().boundsInRoot
+
+        val keyDescriptions = listOf(
+            "ac" to "清空表达式",
+            "parentheses" to "插入一对括号",
+            "percent" to "百分号",
+            "divide" to "除",
+            "digit-7" to "数字 7",
+            "digit-8" to "数字 8",
+            "digit-9" to "数字 9",
+            "multiply" to "乘",
+            "digit-4" to "数字 4",
+            "digit-5" to "数字 5",
+            "digit-6" to "数字 6",
+            "subtract" to "减",
+            "digit-1" to "数字 1",
+            "digit-2" to "数字 2",
+            "digit-3" to "数字 3",
+            "add" to "加",
+            "digit-0" to "数字 0",
+            "decimal" to "小数点",
+            "power" to "乘方",
+            "equals" to "计算",
+        )
+
+        keyDescriptions.forEach { (id, description) ->
+            val key = composeRule.onNodeWithTag("calculator-key-$id")
+            key.assertContentDescriptionEquals(description)
+            val bounds = key.fetchSemanticsNode().boundsInRoot
+
+            assertTrue("$id must be at least 48dp wide.", bounds.width >= minimumTargetPx)
+            assertTrue("$id must be at least 48dp high.", bounds.height >= minimumTargetPx)
+            assertTrue("$id must not overflow the page's left edge.", bounds.left >= viewport.left - 1f)
+            assertTrue("$id must not overflow the page's right edge.", bounds.right <= viewport.right + 1f)
+        }
+
+        val expressionSurface = composeRule.onNodeWithTag("calculator-expression-surface")
+            .fetchSemanticsNode().boundsInRoot
+        listOf("calculator-system-keyboard", "calculator-key-backspace").forEach { tag ->
+            val bounds = composeRule.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
+            assertTrue("$tag must fit inside the expression surface.", bounds.left >= expressionSurface.left - 1f)
+            assertTrue("$tag must fit inside the expression surface.", bounds.right <= expressionSurface.right + 1f)
+            assertTrue("$tag must retain a 48dp touch height.", bounds.height >= minimumTargetPx)
+        }
+    }
+
+    @Test
     fun calculatorStandardKeypadCalculatesAndDisplaysTheResult() {
         composeRule.onNode(tab("计算")).performClick()
         composeRule.onNodeWithTag("calculator-page-scroll-container").assertIsDisplayed()
