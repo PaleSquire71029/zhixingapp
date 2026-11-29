@@ -313,6 +313,7 @@
 
 ## APK 获取
 
+- [F6.2c 标准计算器增强版 Debug APK（Build #551 / Artifact 15303160909）](https://github.com/PaleSquire71029/zhixingapp/actions/runs/46243361461/artifacts/15303160909)（PR #92 分支构建；尚未合并 main）
 - [C5.18 最新完整 CI 的 Debug APK Artifact（Build #473 / Run 44337799622 / Artifact 14441438575）](https://github.com/PaleSquire71029/zhixingapp/actions/runs/44337799622/artifacts/14441438575)
 - [GitHub Actions 构建记录](https://github.com/PaleSquire71029/zhixingapp/actions/workflows/android-build.yml)
 - [仓库归档 Debug APK](https://raw.githubusercontent.com/PaleSquire71029/zhixingapp/main/artifacts/zhixingapp-preview.apk)（归档包可能落后于最新源码；下载前先核对构建号和版本）
