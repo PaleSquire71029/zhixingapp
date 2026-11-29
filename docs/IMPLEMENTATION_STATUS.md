@@ -13,7 +13,7 @@
 
 ## 1. 当前项目状态
 
-**当前进度（核对至 2026-11-29）：** 数学内核 C0.1–C4.3、C5.1–C5.18、C6.1–C6.2、C7.1–C7.6 和 C8.1–C8.7 保持已验收基线；F0–F3、F4.1–F4.5、F5.1–F5.5 的实现与 CI 记录不变。F6.2a / F6.2b 的标准计算器 UI 首版经 Build #549 验证；F6.2c 在 PR #92 分支补充选区替换、显式系统键盘入口、IME Done / 自定义按键退出和长表达式完整性回归测试，Build #551（Run ID `46243361461`）完整 success，Artifact 15303160909（31,487,550 bytes）。CI 实际运行全部 JVM 单测、编译 instrumentation 测试源码、组装 Debug APK 并上传 Artifact；没有启动模拟器运行 Activity 测试。PR #92 仍 open、未合并，main 仍为 `165a0ca2ff77aeae0868d8dbd2087c09cd9e6260`。
+**当前进度（核对至 2026-11-29）：** 数学内核 C0.1–C4.3、C5.1–C5.18、C6.1–C6.2、C7.1–C7.6、C8.1–C8.7 和 F0–F3 / F4.1–F4.5 / F5.1–F5.5 均维持既有已验收基线。F6.2a / F6.2b 标准计算器首版经 Build #549 验证；F6.2c 选区编辑 / 系统键盘 / 长表达式经 Build #551 验证；F6.2d 为表达式输入框和计算器按键补充 TalkBack 描述，新增两项 Activity 语义测试源码。Build #555（Run ID `46244392497`）完整 success，Artifact 15303736012（31,488,590 bytes）；全量 JVM 测试、Android instrumentation 源码编译、Debug APK 组装和上传均通过。CI 未启动模拟器执行 Activity / TalkBack 测试。PR #92 仍 open、未合并，`main` 仍为 `165a0ca2ff77aeae0868d8dbd2087c09cd9e6260`。
 
 | 项目 | 状态 | 说明 |
 |---|---|---|
@@ -28,18 +28,18 @@
 | 单位换算 Domain | C8.1–C8.7 已完成 | 九类目录、76 个线性单位、3 个温度仿射单位、统一入口与旧版兼容性回归 |
 | 原生单位换算页面 | C8.8.2 交互完善已通过 CI；真机验收暂缓 | 完整等式复制、清除、输入中间态 / 长度边界、窄屏纵向选择、TalkBack 语义；Build #428 成功；未执行设备验收 |
 | UI 框架重建 | **F0–F3、F4.1–F4.5、F5.1–F5.5 均通过 CI** | App Shell / 导航回归通过（#525）；工具目录 / 我的 / History / Material Settings / Unit Converter 均已迁移（#528 / #530 / #533 / #536 / #539） |
-| 完整计算器主页面 | **F6.2 / UI-1 首版已接入，继续完善** | CalculatorScreen + 标准键盘 + 本地 Presenter 已通过 Build #549；光标 / 选区、错误细分、复制、窄屏与设备验收待后续切片 |
+| 完整计算器主页面 | **F6.2 / UI-1 输入增强与 TalkBack 描述已通过 Build #555** | 标准键盘、选区替换、显式系统键盘、长表达式、控件朗读标签均已接入；真实光标 / IME / TalkBack / 360dp 窄屏和设备验收仍待完成 |
 | 专用数学输入 / QuestionDocument | 分阶段实施 | 先交付基础表达式编辑与应用内键盘；复杂题目文档、嵌套模板和符号搜索排在 UI-9 |
 | 函数图像 UI | 未完成；UI-7 规划中 | 首轮接入现有拟合 / 采样；Compose 曲线、坐标轴、视口和交互待实现 |
 | 化学配平 / 反应预测 | 未迁移 | 需要原生 Kotlin 算法、守恒与条件回归 |
 | 知行 AI Android 客户端 | 未开始 | Worker 移动端安全通道、网络 / SSE、上下文面板尚未接入 |
 | 账号与云历史 | 未开始 | Android 认证、本地持久化和云端历史尚未接入 |
-| 最新 Debug APK | Build #549 | [Artifact 15203873016](https://github.com/PaleSquire71029/zhixingapp/actions/runs/46011425977/artifacts/15203873016)，31,483,195 bytes；当前 CalculatorScreen 版本通过 Markdown / 资源检查、JVM 测试、Android 测试源码编译、Debug APK 组装与上传；instrumentation 未在模拟器运行；PR #92 仍未合并 main |
+| 最新 Debug APK | Build #555 | [Artifact 15303736012](https://github.com/PaleSquire71029/zhixingapp/actions/runs/46244392497/artifacts/15303736012)，31,488,590 bytes；无障碍标签版本；完整 JVM 测试、androidTest 源码编译、APK 组装和上传通过；模拟器 / 真机未执行；PR #92 尚未合并 main |
 | Release AAB | 未开始 | 正式签名与发布构建尚未配置 |
 
-### 当前执行阶段（2026-11-27）
+### 当前执行阶段（2026-11-29）
 
-**当前入口为 Zhixing Flow F6.2 / Calculator UI-1 设备验收准备。** F6.2a 已新增 CalculatorEditorState / reducer 与 CalculatorPresenter；F6.2b 已接入标准 CalculatorScreen 和五行应用内键盘。F6.2c 已增加表达式选区替换和显式系统键盘 / 完成切换：系统 IME 只有主动点击后才请求显示，按 IME Done 或重新点击应用内按键可退出；单行编辑框保留长表达式全文。Build #551（Run ID `46243361461`）完整 success，Artifact 15303160909（31,487,550 bytes）；本次全量 JVM 测试已实际运行通过、Activity instrumentation 测试源码仅完成编译、Debug APK 组装和上传通过。当前仍需在目标设备检查手指拖动选区、系统软键盘显示 / 隐藏与页面 / Dock 避让、360dp 窄屏、TalkBack 焦点和长表达式浏览；没有将测试源码编译误写成设备验收。PR #92 仍 open、尚未合并 main。
+**当前入口为 Zhixing Flow F6.2 / Calculator UI-1 设备验收准备。** F6.2a / F6.2b 完成标准计算器首版与五行应用内键盘；F6.2c 完成选区替换、系统键盘显式开关和长表达式完整性；F6.2d 为共享按钮增加可选无障碍朗读标签，并为表达式输入框、退格、清空、运算符、数字、等号和系统键盘状态提供描述。Build #555（Run ID `46244392497`）完整 success，JVM 全量测试实际运行通过、Android instrumentation 源码编译通过、Debug APK 组装与 Artifact 上传通过；Artifact 15303736012（31,488,590 bytes）。新增两项 Activity 语义测试源码只完成编译，未在模拟器 / 真机执行。目标设备还需验收真实 TalkBack 播报、光标 / 选区手柄、IME 隐藏与返回、360dp 窄屏和 Dock / 系统安全区避让。PR #92 仍 open、尚未合并 main。
 
 ### 初始工程检查历史快照（非当前进度）
 
@@ -2456,3 +2456,14 @@ F2 已在 PR #92 的 `docs/ui-first-calculator-roadmap` 分支完成；代码最
 - 本步不修改 MathArithmeticCalculator、Tokenizer / Parser / Evaluator、任何方程 / 不等式 Solver、计算路由 / Saveable key、Liquid Glass Backdrop 或 Dock；代码仍位于 PR #92 分支，尚未合并到 main。
 
 **设备验收边界与下一步：** 目标设备仍需检查真实光标拖动与选择手柄、选区方向和应用内按键替换、系统 IME 显示 / 收起 / 返回键、长表达式自动横向浏览、360dp 窄屏、Dock 与系统安全区避让、TalkBack 焦点与标签。CI 只完成 instrumentation 测试源码编译，未执行上述设备验收。验收后再进入 UI-2 科学输入。
+
+### 28.19 F6.2d：计算器 TalkBack 描述与无障碍语义（2026-11-29）
+
+- 为共享组件 `ZhixingButton` 新增可选参数 `accessibilityLabel: String?`；通过合并后的按钮语义设置 contentDescription。该参数默认为 null，因此不改变其他页面既有调用和可见标签。
+- 计算器表达式输入框增加「数学表达式输入框」语义描述；退格、清空、括号、百分号、加 / 减 / 乘 / 除、小数点、乘方、等号和数字键均提供明确名称。
+- 系统键盘切换控件会按状态说明打开系统键盘或关闭并返回应用内键盘，避免 TalkBack 只朗读「系统键盘」或「完成」这种不完整指示。
+- 新增 2 项 Activity instrumentation 测试源码：验证表达式 / 退格 / 乘法 / 清空 / 系统键盘按钮描述，以及系统键盘按钮描述随状态切换。CI 编译测试源码，但未启动模拟器执行。
+- Build #555（Run ID `46244392497`）完整 `success`：Markdown 本地链接、Android 资源检查、全部 JVM 测试、`:app:compileDebugAndroidTestKotlin`、`:app:assembleDebug`、Debug Artifact 上传和 cleanup 均通过。Artifact `zhixingapp-debug` ID `15303736012`，31,488,590 bytes。
+- 本步未改变 CalculatorEditorReducer、MathArithmeticCalculator、Tokenizer / Parser / Evaluator、数学题型、输入键盘布局、Glass Backdrop、Dock、导航或数据存储。
+
+**设备验收边界与下一步：** 代码已提供可读的 TalkBack 标签，但真实设备仍需检查读屏焦点顺序、朗读是否自然 / 重复、表达式内容播报、键盘切换状态、选择手柄、IME 返回、360dp 窄屏与 Dock 安全区。Activity instrumentation 测试源码编译通过不等于已完成 TalkBack 设备验收。

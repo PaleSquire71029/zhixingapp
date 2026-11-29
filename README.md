@@ -8,7 +8,7 @@
 > **当前 UI 开发：** `docs/ui-first-calculator-roadmap`（PR #92，尚未合并）  
 > **当前工程版本：** 0.1.2 / versionCode 3  
 > **最近完整算法与 APK CI：** [Android Build #473](https://github.com/PaleSquire71029/zhixingapp/actions/runs/44337799622)（C5.18 最终 PR，完整 JVM 测试、Android 测试源码编译和 Debug APK 组装通过）  
-> **当前 UI 框架 CI：** [Build #551](https://github.com/PaleSquire71029/zhixingapp/actions/runs/46243361461)（PR #92 F6.2c：编辑选区、显式系统键盘及长表达式回归测试；完整 CI success；Artifact 15303160909）
+> **当前 UI 框架 CI：** [Build #555](https://github.com/PaleSquire71029/zhixingapp/actions/runs/46244392497)（PR #92 F6.2d：TalkBack 描述标签与状态切换语义测试；完整 CI success；Artifact 15303736012）
 > **文档权威规则：** [文档体系修复计划](docs/DOCUMENTATION_REPAIR_PLAN.md)；当前进度以 `docs/IMPLEMENTATION_STATUS.md` 为准。
 
 ---
@@ -37,13 +37,13 @@
 | 单位换算内核 | **C8.1–C8.7 已完成** | 九类目录、76 个线性单位、3 个温度仿射单位、统一入口及旧版回归验收 |
 | 原生单位换算页面 | **C8.8.2 交互完善已通过 CI** | 复制完整等式、清除输入、未完成数字状态、64 字符限制、窄屏纵向布局和 TalkBack 语义；真机验收按用户要求暂缓 |
 | Zhixing Flow UI 框架 | **F0–F3、F4.1–F4.5、F5.1–F5.5 已通过 CI** | 工具目录（#528）、「我的」（#530）、History（#533）、材质设置（#536）、单位换算（#539）均已迁移并接入统一刚性页面滚动；PR #92 仍 open，未合并 |
-| 计算器原生页面 / 专用输入 | **F6.2 / UI-1 编辑增强已通过 Build #551** | 已接入选区替换、系统键盘显式开关和长表达式保留；新增三项 Activity 测试源码并通过 CI 编译。实际触控、IME、TalkBack、窄屏和 Dock 避让仍待目标设备验收 |
+| 计算器原生页面 / 专用输入 | **F6.2 / UI-1 输入增强与无障碍标签已通过 Build #555** | 标准键盘、选区替换、显式系统键盘、长表达式和运算符 / 退格的 TalkBack 描述标签已接入；新增两项 Activity 测试源码并通过 CI 编译。真实 TalkBack、软键盘、窄屏和 Dock 避让仍待目标设备验收 |
 | 函数图像 UI | **待接入** | 函数拟合、定义域和采样数据层已完成，Compose 图表页面尚未完成 |
 | 化学配平与反应预测 | **待迁移** | 旧项目已有算法参考，Android 原生迁移尚未完成 |
 | 知行 AI Android 客户端 | **待接入** | 已有接入方案，Android 客户端尚未完成 |
 | 原生账号、云历史 | **待接入** | 尚未完成 Android 端认证、持久化与云端历史接入 |
 
-**当前工作重心：Zhixing Flow F6.2 / UI-1 标准计算器编辑与设备验收。** 标准计算器已接入应用内键盘和 MathArithmeticCalculator，F6.2c 又补充选区编辑、显式系统键盘切换、IME Done / 自定义按键退出路径与长表达式完整性测试。Build #551（Run ID 46243361461）完整 success，执行全部 JVM 单测、编译 Activity instrumentation 源码、组装 Debug APK 并上传 Artifact 15303160909（31,487,550 bytes）。CI 没有启动模拟器执行这些 Activity 测试；目标设备的光标拖动、软键盘覆盖、安全区、360dp 窄屏和 TalkBack 仍待验收。PR #92 仍 open、未合并，main 未包含本轮提交。没有修改数学 Domain、Solver、Backdrop 或 Dock。
+**当前工作重心：Zhixing Flow F6.2 / UI-1 设备验收准备。** F6.2c 已完成选区编辑、显式系统键盘切换和长表达式测试；F6.2d 为共享 `ZhixingButton` 增加可选无障碍朗读标签，并为表达式输入框、退格、清空、数字、运算符、等号和系统键盘切换提供语义描述。Build #555（Run ID `46244392497`）完整 success，全部 JVM 测试、`:app:compileDebugAndroidTestKotlin`、`:app:assembleDebug` 和 Artifact 上传均通过；Artifact 15303736012（31,488,590 bytes）。新增两项 TalkBack 语义 Activity 测试源码已编译，但 CI 未启动模拟器执行。PR #92 仍 open、未合并，main 不包含本轮修改。当前设备验收仍需检查真实 TalkBack 播报、光标和选区手柄、IME 返回 / Done、360dp 窄屏和 Dock 避让。
 
 ---
 
@@ -150,6 +150,17 @@
 - F6.2 / UI-1 已接入第一版 CalculatorScreen 和标准键盘；后续工作按编辑器、设备验收分步推进。
 
 ### 2026-11-29：F6.2c 标准计算器编辑增强
+ 
+- 2026-11-29 F6.2c：在标准计算器中增加系统键盘显式入口与完成操作，新增选区替换、键盘切换和长表达式测试源码；Build #551 success，Artifact 15303160909（31,487,550 bytes）。
+
+### 2026-11-29：F6.2d 计算器 TalkBack 语义补齐
+
+- 为共享 `ZhixingButton` 增加可选 `accessibilityLabel`，不改变其他页面既有可见文案与行为。
+- 为表达式输入框、退格、清空、括号、百分号、四则运算、小数点、乘方、等号、数字及系统键盘开 / 关提供明确朗读名称。
+- 系统键盘按钮的描述随状态切换，分别说明打开键盘和关闭并返回应用内键盘。
+- 新增两项 Activity instrumentation 测试源码，验证计算器控件描述与键盘状态描述；源码由 CI 编译，但未在模拟器或真机执行。
+- Build #555（Run ID `46244392497`）完整 success：全部 JVM 测试、Android 测试源码编译、Debug APK 组装和 Artifact 上传通过。Artifact `zhixingapp-debug` ID `15303736012`，31,488,590 bytes。
+- 本步不改变数学 Domain、Solver、输入语法、键盘布局、玻璃 Backdrop / Dock 或路由；PR #92 仍 open、尚未合并 main。
 
 - 在表达式栏增加「系统键盘 / 完成」显式入口；默认仍由应用内五行键盘输入，只有用户主动切换才请求系统 IME。
 - 系统键盘输入完成可通过 IME Done 退出；用户重新点按应用内按键时，先隐藏系统键盘并清除焦点，再由同一个纯 Kotlin reducer 更新表达式。
@@ -313,7 +324,7 @@
 
 ## APK 获取
 
-- [F6.2c 标准计算器增强版 Debug APK（Build #551 / Artifact 15303160909）](https://github.com/PaleSquire71029/zhixingapp/actions/runs/46243361461/artifacts/15303160909)（PR #92 分支构建；尚未合并 main）
+- [F6.2d 标准计算器无障碍增强版 Debug APK（Build #555 / Artifact 15303736012）](https://github.com/PaleSquire71029/zhixingapp/actions/runs/46244392497/artifacts/15303736012)（PR #92 分支构建；尚未合并 main）
 - [C5.18 最新完整 CI 的 Debug APK Artifact（Build #473 / Run 44337799622 / Artifact 14441438575）](https://github.com/PaleSquire71029/zhixingapp/actions/runs/44337799622/artifacts/14441438575)
 - [GitHub Actions 构建记录](https://github.com/PaleSquire71029/zhixingapp/actions/workflows/android-build.yml)
 - [仓库归档 Debug APK](https://raw.githubusercontent.com/PaleSquire71029/zhixingapp/main/artifacts/zhixingapp-preview.apk)（归档包可能落后于最新源码；下载前先核对构建号和版本）

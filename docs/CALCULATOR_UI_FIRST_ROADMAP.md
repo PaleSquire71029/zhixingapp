@@ -8,7 +8,7 @@
 
 本文定义 UI 框架稳定后的计算器页面与功能迁移顺序。**前置条件是先完成 [ZHIXING_DESIGN_SYSTEM_REBUILD_PLAN.md](./ZHIXING_DESIGN_SYSTEM_REBUILD_PLAN.md) 的 F0–F7。** 当前阶段任务优先级和真实完成状态以 [IMPLEMENTATION_STATUS.md](./IMPLEMENTATION_STATUS.md) 为准；已有数学算法契约和历史实现细节仍由 [CALCULATOR_CORE_MIGRATION_PLAN.md](./CALCULATOR_CORE_MIGRATION_PLAN.md) 维护。
 
-> **当前状态（2026-11-27）：** Zhixing Flow F0–F3、F4.1–F4.5 与 F5.1–F5.5 均已完成代码实现和 CI 验证；F3 目标设备体验由用户确认无问题。F5.5 Unit Converter 的真机视觉 / IME / 滚动验收仍待完成。F6.1 / UI-0 审计已完成；F6.2 / UI-1 首版已有 `CalculatorScreen`、编辑状态 / Presenter、五行应用内键盘并由 Build #549 验证，当前继续完善选区 / 光标、编辑边界与设备适配。数学 Domain 保持稳定，不新增 C5.19 等题型。
+> **当前状态（2026-11-29）：** Zhixing Flow F0–F3、F4.1–F4.5 与 F5.1–F5.5 均已有代码与 CI 验证；F3 设备体验由用户确认无问题。F6.1 / UI-0 审计已完成；F6.2 / UI-1 标准计算器首版、选区替换、显式系统键盘、长表达式与 TalkBack 描述标签均已由 Build #555 验证。两项新增 Activity 语义测试源码已编译，但未在模拟器 / 真机执行。当前仍需目标设备验收实际焦点、朗读顺序、光标选择手柄、IME 行为、360dp 窄屏和 Dock 避让。数学 Domain 保持稳定，不新增 C5.19 等题型。
 
 ---
 
@@ -750,4 +750,4 @@ UI 只负责呈现；状态的判定来源是 domain / adapter 的明确结果�
 
 ### 当前下一步
 
-F6.1 / **UI-0：代码与页面基线盘点** 已完成。F6.2 / **UI-1：标准计算器首版与编辑增强** 已由 Build #551 验证：支持五行应用内键盘、表达式选区替换、显式系统键盘模式和长表达式保留。当前下一步不是继续堆叠新键位，而是完成目标设备验收，包括光标选择手柄、IME 开关 / Done / 返回键、长表达式横向浏览、360dp 窄屏、Dock 安全区和 TalkBack。Activity instrumentation 测试源码仅编译通过，尚未在模拟器 / 真机执行。验收稳定后再进入 UI-2 科学输入；在 UI-10 完成前不主动开启 C5.19 等数学扩展任务。
+F6.1 / **UI-0：代码与页面基线盘点** 已完成。F6.2 / **UI-1：标准计算器首版、编辑增强与 TalkBack 描述** 已由 Build #555 验证：支持五行应用内键盘、表达式选区替换、显式系统键盘、长表达式，以及表达式框 / 运算键 / 退格 / 键盘切换的明确朗读标签。当前下一步不是继续增加键位，而是完成目标设备验收：真实 TalkBack 焦点与朗读顺序、选区手柄与按键替换、IME Done / 返回键、长表达式浏览、360dp 窄屏、Dock 与系统安全区避让。Activity instrumentation 测试源码只完成编译，没有在模拟器 / 真机执行。验收稳定后再进入 UI-2 科学输入；在 UI-10 完成前不主动开启 C5.19 等数学扩展任务。
