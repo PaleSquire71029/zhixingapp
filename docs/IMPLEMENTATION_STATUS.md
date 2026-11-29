@@ -13,7 +13,7 @@
 
 ## 1. 当前项目状态
 
-**当前进度（核对至 2026-11-29）：** 数学内核 C0.1–C4.3、C5.1–C5.18、C6.1–C6.2、C7.1–C7.6、C8.1–C8.7 和 F0–F3 / F4.1–F4.5 / F5.1–F5.5 均维持既有已验收基线。F6.2a / F6.2b 标准计算器首版经 Build #549 验证；F6.2c 选区编辑 / 系统键盘 / 长表达式经 Build #551 验证；F6.2d 为表达式输入框和计算器按键补充 TalkBack 描述，新增两项 Activity 语义测试源码。Build #555（Run ID `46244392497`）完整 success，Artifact 15303736012（31,488,590 bytes）；全量 JVM 测试、Android instrumentation 源码编译、Debug APK 组装和上传均通过。CI 未启动模拟器执行 Activity / TalkBack 测试。PR #92 仍 open、未合并，`main` 仍为 `165a0ca2ff77aeae0868d8dbd2087c09cd9e6260`。
+**当前进度（核对至 2026-11-29）：** 数学内核 C0.1–C4.3、C5.1–C5.18、C6.1–C6.2、C7.1–C7.6、C8.1–C8.7 和 F0–F3 / F4.1–F4.5 / F5.1–F5.5 均维持既有基线。F6.2a / F6.2b 标准计算器首版经 Build #549 验证；F6.2c 选区编辑 / 系统键盘 / 长表达式经 Build #551 验证；F6.2d TalkBack 描述经 Build #555 验证；F6.2e 新增 20 键语义、48dp 触控尺寸和面板 / viewport 横向边界回归测试。Build #557（Run ID `46247397927`）完整 success，Artifact 15304079106（31,488,590 bytes，SHA-256 `826bbad880d4e2ad101b9610a702125dd4a22e0a6b90809ae28dd3ba77621de8`）；全量 JVM 测试、Android instrumentation 源码编译、Debug APK 组装和上传均通过。CI 未启动模拟器执行这些 Activity 测试。PR #92 仍 open、未合并，`main` 仍为 `165a0ca2ff77aeae0868d8dbd2087c09cd9e6260`。
 
 | 项目 | 状态 | 说明 |
 |---|---|---|
@@ -2467,3 +2467,13 @@ F2 已在 PR #92 的 `docs/ui-first-calculator-roadmap` 分支完成；代码最
 - 本步未改变 CalculatorEditorReducer、MathArithmeticCalculator、Tokenizer / Parser / Evaluator、数学题型、输入键盘布局、Glass Backdrop、Dock、导航或数据存储。
 
 **设备验收边界与下一步：** 代码已提供可读的 TalkBack 标签，但真实设备仍需检查读屏焦点顺序、朗读是否自然 / 重复、表达式内容播报、键盘切换状态、选择手柄、IME 返回、360dp 窄屏与 Dock 安全区。Activity instrumentation 测试源码编译通过不等于已完成 TalkBack 设备验收。
+
+### 28.20 F6.2e：计算器键盘布局与无障碍回归约束（2026-11-29）
+
+- 扩展 `ZhixingAppShellNavigationIntegrationTest`，新增一项 Activity instrumentation 测试，逐一检查五行共 20 个计算键的 contentDescription，与 F6.2d 的按键无障碍标签一一对应。
+- 对所有计算键检查实测语义 bounds 宽 / 高均至少为 48dp，并检查按键左右边界不超出 `calculator-page-scroll-container` 的 viewport；同时检查系统键盘切换、退格操作完整位于表达式玻璃面板内且高度至少为 48dp。
+- 该约束为目标设备窄屏检查提供可执行断言，但当前 CI 不启动模拟器，因此不能仅凭源码编译宣称 360dp 设备已验证；真实设备仍需运行测试并检查 Dock / system insets。
+- Build #557（Run ID `46247397927`）完整 success：Markdown 本地链接、Android 资源、全量 JVM 单测、`:app:compileDebugAndroidTestKotlin`、`:app:assembleDebug`、Artifact 上传和 workflow cleanup 均通过。Artifact `zhixingapp-debug` ID `15304079106`，31,488,590 bytes，SHA-256 `826bbad880d4e2ad101b9610a702125dd4a22e0a6b90809ae28dd3ba77621de8`。
+- 本步没有改动生产计算器 UI、CalculatorEditorReducer、MathArithmeticCalculator、数学 Domain、Backdrop、Dock、导航、窗口 Insets 或布局参数；只增加了 Activity 回归测试。
+
+**下一步：** 仍应先在目标设备实测 TalkBack 焦点和朗读、光标 / 选区手柄、IME Done / 返回、长表达式横向浏览、360dp 屏宽、Dock / 系统安全区和触控边界；CI 只编译了 androidTest 源码，没有执行这些断言。设备验收后再进入 UI-2 科学输入，不开启 C5.19 等数学扩展。

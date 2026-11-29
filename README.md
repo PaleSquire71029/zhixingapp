@@ -8,7 +8,7 @@
 > **当前 UI 开发：** `docs/ui-first-calculator-roadmap`（PR #92，尚未合并）  
 > **当前工程版本：** 0.1.2 / versionCode 3  
 > **最近完整算法与 APK CI：** [Android Build #473](https://github.com/PaleSquire71029/zhixingapp/actions/runs/44337799622)（C5.18 最终 PR，完整 JVM 测试、Android 测试源码编译和 Debug APK 组装通过）  
-> **当前 UI 框架 CI：** [Build #555](https://github.com/PaleSquire71029/zhixingapp/actions/runs/46244392497)（PR #92 F6.2d：TalkBack 描述标签与状态切换语义测试；完整 CI success；Artifact 15303736012）
+> **当前 UI 框架 CI：** [Build #557](https://github.com/PaleSquire71029/zhixingapp/actions/runs/46247397927)（PR #92 F6.2e：20 个计算键无障碍标签、48dp 触控目标和面板边界回归；完整 CI success；Artifact 15304079106）
 > **文档权威规则：** [文档体系修复计划](docs/DOCUMENTATION_REPAIR_PLAN.md)；当前进度以 `docs/IMPLEMENTATION_STATUS.md` 为准。
 
 ---
@@ -37,13 +37,13 @@
 | 单位换算内核 | **C8.1–C8.7 已完成** | 九类目录、76 个线性单位、3 个温度仿射单位、统一入口及旧版回归验收 |
 | 原生单位换算页面 | **C8.8.2 交互完善已通过 CI** | 复制完整等式、清除输入、未完成数字状态、64 字符限制、窄屏纵向布局和 TalkBack 语义；真机验收按用户要求暂缓 |
 | Zhixing Flow UI 框架 | **F0–F3、F4.1–F4.5、F5.1–F5.5 已通过 CI** | 工具目录（#528）、「我的」（#530）、History（#533）、材质设置（#536）、单位换算（#539）均已迁移并接入统一刚性页面滚动；PR #92 仍 open，未合并 |
-| 计算器原生页面 / 专用输入 | **F6.2 / UI-1 输入增强与无障碍标签已通过 Build #555** | 标准键盘、选区替换、显式系统键盘、长表达式和运算符 / 退格的 TalkBack 描述标签已接入；新增两项 Activity 测试源码并通过 CI 编译。真实 TalkBack、软键盘、窄屏和 Dock 避让仍待目标设备验收 |
+| 计算器原生页面 / 专用输入 | **F6.2 / UI-1 输入增强、无障碍和键盘布局约束已通过 Build #557** | 标准键盘、选区替换、显式系统键盘、长表达式和全部 20 个计算键的 TalkBack 描述已接入；新增 Activity 回归源码检查 48dp 触控尺寸与横向边界。真实 TalkBack、软键盘、窄屏和 Dock 避让仍待目标设备验收 |
 | 函数图像 UI | **待接入** | 函数拟合、定义域和采样数据层已完成，Compose 图表页面尚未完成 |
 | 化学配平与反应预测 | **待迁移** | 旧项目已有算法参考，Android 原生迁移尚未完成 |
 | 知行 AI Android 客户端 | **待接入** | 已有接入方案，Android 客户端尚未完成 |
 | 原生账号、云历史 | **待接入** | 尚未完成 Android 端认证、持久化与云端历史接入 |
 
-**当前工作重心：Zhixing Flow F6.2 / UI-1 设备验收准备。** F6.2c 已完成选区编辑、显式系统键盘切换和长表达式测试；F6.2d 为共享 `ZhixingButton` 增加可选无障碍朗读标签，并为表达式输入框、退格、清空、数字、运算符、等号和系统键盘切换提供语义描述。Build #555（Run ID `46244392497`）完整 success，全部 JVM 测试、`:app:compileDebugAndroidTestKotlin`、`:app:assembleDebug` 和 Artifact 上传均通过；Artifact 15303736012（31,488,590 bytes）。新增两项 TalkBack 语义 Activity 测试源码已编译，但 CI 未启动模拟器执行。PR #92 仍 open、未合并，main 不包含本轮修改。当前设备验收仍需检查真实 TalkBack 播报、光标和选区手柄、IME 返回 / Done、360dp 窄屏和 Dock 避让。
+**当前工作重心：Zhixing Flow F6.2 / UI-1 目标设备验收准备。** F6.2c 完成选区编辑、显式系统键盘和长表达式；F6.2d 为表达式输入框与全部计算键提供 TalkBack 描述；F6.2e 新增一项 Activity 回归源码，逐一检查 20 个计算键的标签、至少 48dp 的触控尺寸、键盘区域不超出页面 viewport，以及系统键盘 / 退格控件不超出表达式面板。Build #557（Run ID `46247397927`）完整 success：全量 JVM 测试、`:app:compileDebugAndroidTestKotlin`、`:app:assembleDebug` 和 Artifact 上传通过；Artifact 15304079106（31,488,590 bytes，SHA-256 `826bbad880d4e2ad101b9610a702125dd4a22e0a6b90809ae28dd3ba77621de8`）。CI 只编译 instrumentation 测试源码，没有启动模拟器执行。PR #92 仍 open、未合并，main 不包含本轮修改。目标设备仍需检查真实 TalkBack、焦点顺序、光标 / 选区手柄、IME 返回 / Done、360dp 窄屏和 Dock 避让。
 
 ---
 
@@ -105,6 +105,13 @@
 - 在 Shell host、PageViewport、Dock 外层 Box 加入仅供测试定位的 semantics `testTag`；没有添加尺寸 / padding / clip / scroll / graphicsLayer 或绘制逻辑。
 - Build #524 首轮发现 Saver receiver 和 TestRule import 错误；分别修复后 Build #525（Run ID `45986224060`）完整 success。Debug Artifact 15191837513（31,324,808 bytes，SHA-256 `24a523278b0fadf732435c57decf104714aac8926e6288d75a805a03741e3125`）。
 - Build #525 执行并通过全部 JVM 单测、编译 Android instrumentation 测试源码、组装 Debug APK 与上传 Artifact；未启动模拟器运行这 5 项 androidTest，也未完成 F4.5 真机回归。
+
+### 2026-11-29：Zhixing Flow F6.2e 计算器键盘布局与无障碍回归
+
+- 扩展 `ZhixingAppShellNavigationIntegrationTest`，新增一项 Activity instrumentation 测试，枚举五行共 20 个按键并逐一核对 TalkBack contentDescription。
+- 测试同时检查每个按键宽 / 高至少 48dp，且所有按键左右边界均位于计算页 viewport 内；系统键盘切换与退格按钮也必须完整位于表达式玻璃面板内。
+- Build #557（Run ID `46247397927`）完整 success：全部 JVM 测试、Android instrumentation 源码编译、Debug APK 组装和 Artifact 上传通过。Artifact `zhixingapp-debug` ID `15304079106`，31,488,590 bytes，SHA-256 `826bbad880d4e2ad101b9610a702125dd4a22e0a6b90809ae28dd3ba77621de8`。
+- 当前 workflow 只编译该 Activity 测试源码，没有启动模拟器执行实际测量；不能据此宣称 iQOO 设备上的 360dp 布局、读屏、IME 或 Dock 避让已经验收。
 
 ### 2026-11-27：Zhixing Flow F5.1 工具目录迁移
 
@@ -324,7 +331,7 @@
 
 ## APK 获取
 
-- [F6.2d 标准计算器无障碍增强版 Debug APK（Build #555 / Artifact 15303736012）](https://github.com/PaleSquire71029/zhixingapp/actions/runs/46244392497/artifacts/15303736012)（PR #92 分支构建；尚未合并 main）
+- [F6.2e 计算器键盘布局与无障碍回归版 Debug APK（Build #557 / Artifact 15304079106）](${runUrl}/artifacts/15304079106)（PR #92 分支构建；尚未合并 main）
 - [C5.18 最新完整 CI 的 Debug APK Artifact（Build #473 / Run 44337799622 / Artifact 14441438575）](https://github.com/PaleSquire71029/zhixingapp/actions/runs/44337799622/artifacts/14441438575)
 - [GitHub Actions 构建记录](https://github.com/PaleSquire71029/zhixingapp/actions/workflows/android-build.yml)
 - [仓库归档 Debug APK](https://raw.githubusercontent.com/PaleSquire71029/zhixingapp/main/artifacts/zhixingapp-preview.apk)（归档包可能落后于最新源码；下载前先核对构建号和版本）
