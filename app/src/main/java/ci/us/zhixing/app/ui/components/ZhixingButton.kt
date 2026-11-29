@@ -29,6 +29,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.stateDescription
@@ -56,6 +57,7 @@ internal fun ZhixingButton(
     variant: ZhixingButtonVariant = ZhixingButtonVariant.PRIMARY,
     leadingContent: (@Composable () -> Unit)? = null,
     trailingContent: (@Composable () -> Unit)? = null,
+    accessibilityLabel: String? = null,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
@@ -115,6 +117,7 @@ internal fun ZhixingButton(
             )
             .semantics(mergeDescendants = true) {
                 this.selected = selected
+                accessibilityLabel?.let { contentDescription = it }
                 if (loading) {
                     stateDescription = "加载中"
                 } else if (focused) {
