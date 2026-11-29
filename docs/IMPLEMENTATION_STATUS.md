@@ -1,6 +1,6 @@
 # 知行 Android App 实施状态
 
-> 最后更新：2026-11-27  
+> 最后更新：2026-11-29  
 > 当前仓库：PaleSquire71029/zhixingapp  
 > 默认分支：main  
 > 当前 UI 开发分支：docs/ui-first-calculator-roadmap（PR #92，尚未合并）  
@@ -13,7 +13,7 @@
 
 ## 1. 当前项目状态
 
-**当前进度（核对至 2026-11-27）：** 数学内核 C0.1–C4.3、C5.1–C5.18、C6.1–C6.2、C7.1–C7.6 和 C8.1–C8.7 均保留为已验收基线；F6.2 没有修改它们。Zhixing Flow F0–F3、F4.1–F4.5、F5.1–F5.5 均已完成代码实现与 CI。F4.5 的 5 项 JVM 测试由 CI 实际运行，5 项 Activity instrumentation 测试源码只编译、未在模拟器运行。F5.1–F5.5 页面已迁入独立 screen 并接入统一滚动；F5.5 单位换算保留五组状态与原 Presenter / Formatter / Domain。F6.1 / UI-0 已完成真实计算器基线审计。F6.2a 新增纯 Kotlin 编辑状态 / reducer、Presenter 和 JVM 测试（Build #546 success）；F6.2b 新增标准 `CalculatorScreen` 并挂载计算 Tab，使用只读可选区表达式编辑框、五行应用内标准键盘、结果实时预览 / 确认 / 错误反馈和 Saveable 编辑状态。Build #547 曾因 `PaddingValues` 参数形式失败，修正后 #548 通过；第五行键盘布局调整后的当前版本由 Build #549（Run ID `46011425977`）完整通过。Build #549 实际执行全部 JVM 测试、编译 instrumentation 源码、组装 Debug APK 并上传 Artifact；没有启动模拟器 / 真机执行 Activity instrumentation tests。PR #92 仍 open，main 仍为 `165a0ca2ff77aeae0868d8dbd2087c09cd9e6260`。
+**当前进度（核对至 2026-11-29）：** 数学内核 C0.1–C4.3、C5.1–C5.18、C6.1–C6.2、C7.1–C7.6 和 C8.1–C8.7 保持已验收基线；F0–F3、F4.1–F4.5、F5.1–F5.5 的实现与 CI 记录不变。F6.2a / F6.2b 的标准计算器 UI 首版经 Build #549 验证；F6.2c 在 PR #92 分支补充选区替换、显式系统键盘入口、IME Done / 自定义按键退出和长表达式完整性回归测试，Build #551（Run ID `46243361461`）完整 success，Artifact 15303160909（31,487,550 bytes）。CI 实际运行全部 JVM 单测、编译 instrumentation 测试源码、组装 Debug APK 并上传 Artifact；没有启动模拟器运行 Activity 测试。PR #92 仍 open、未合并，main 仍为 `165a0ca2ff77aeae0868d8dbd2087c09cd9e6260`。
 
 | 项目 | 状态 | 说明 |
 |---|---|---|
@@ -39,7 +39,7 @@
 
 ### 当前执行阶段（2026-11-27）
 
-**当前入口为 Zhixing Flow F6.2 / Calculator UI-1 完善。** F0–F3、F4.1–F4.5、F5.1–F5.5 已通过 CI；F6.1 基线审计完成，详细 API / grammar / solver adapter / tests 见 [CALCULATOR_UI_BASELINE_AUDIT.md](./CALCULATOR_UI_BASELINE_AUDIT.md)。F6.2a 已新增 `CalculatorEditorState` / reducer 与 `CalculatorPresenter`；Build #546 成功，新增 10 项编辑状态测试和 6 项 Presenter 测试由 JVM CI 实际运行。F6.2b 已新增 `ui/screens/calculator/CalculatorScreen.kt` 并在 `ZhixingAppRoot` 中明确挂到 CALCULATOR route；`rememberSaveable` 保存表达式 / 选区，表达式栏允许光标 / 选区交互而默认不弹系统 IME；首版五行键盘支持数字、小数、加减乘除、幂、括号、百分号、AC、退格、等号；结果实时预览，按等号确认，失败不显示成 0。Build #547 首轮因 PaddingValues 参数错误失败，修正后 #548 success；键盘第五行收敛后的当前版本由 Build #549（Run ID `46011425977`）完整 success，Artifact 15203873016（31,483,195 bytes，SHA-256 `abf32232c6564b6fae8989560ac694d821867a7170c38b52d3e67cb0cf5e5078`）。Build #549 执行 JVM 测试、编译新增 Activity instrumentation 测试源码、组装并上传 Debug APK；没有启动模拟器或真机执行 UI 测试。当前继续 UI-1 的选区 / 光标、编辑边界、窄屏、无障碍和设备验收准备；不新增数学题型、不修改 C0–C8 Domain、不接入暂无字符串适配器的方程 / 不等式 Solver。
+**当前入口为 Zhixing Flow F6.2 / Calculator UI-1 设备验收准备。** F6.2a 已新增 CalculatorEditorState / reducer 与 CalculatorPresenter；F6.2b 已接入标准 CalculatorScreen 和五行应用内键盘。F6.2c 已增加表达式选区替换和显式系统键盘 / 完成切换：系统 IME 只有主动点击后才请求显示，按 IME Done 或重新点击应用内按键可退出；单行编辑框保留长表达式全文。Build #551（Run ID `46243361461`）完整 success，Artifact 15303160909（31,487,550 bytes）；本次全量 JVM 测试已实际运行通过、Activity instrumentation 测试源码仅完成编译、Debug APK 组装和上传通过。当前仍需在目标设备检查手指拖动选区、系统软键盘显示 / 隐藏与页面 / Dock 避让、360dp 窄屏、TalkBack 焦点和长表达式浏览；没有将测试源码编译误写成设备验收。PR #92 仍 open、尚未合并 main。
 
 ### 初始工程检查历史快照（非当前进度）
 
@@ -2444,4 +2444,15 @@ F2 已在 PR #92 的 `docs/ui-first-calculator-roadmap` 分支完成；代码最
 - Build #547 曾因 `PaddingValues` 命名参数错误而失败；修正后 Build #548 完整 success。第五行键盘布局调整的当前代码由 Build #549（Run ID `46011425977`）完整 success：JVM 单测、androidTest 源码编译、Debug APK 组装及 Artifact 上传全部通过。Artifact `zhixingapp-debug` ID `15203873016`，31,483,195 bytes，SHA-256 `abf32232c6564b6fae8989560ac694d821867a7170c38b52d3e67cb0cf5e5078`。
 - 当前没有运行模拟器 / 真机 instrumentation 测试；表达式选择、光标定位、连续点按、360dp 窄屏、TalkBack 与 Dock 遮挡仍需设备验收。UI 首版不接入科学函数、方程 / 不等式 Solver、AI 或函数图像，不改数学 Domain。
 
-**下一步：** 继续 F6.2 / UI-1：完善光标 / 选区的插入与替换、退格 / 前删边界、长表达式浏览、系统键盘显式切换入口（不默认弹出）；补充无障碍语义 / 屏幕尺寸适配。确认标准模式交互稳定后再进入 F6.3 / UI-2 科学输入与表达式编辑。
+**下一步：** UI-1 功能代码已具备选区替换、应用内键盘与显式系统键盘入口；在继续进入 UI-2 前，先完成目标设备验收：表达式长按 / 拖动选区、正反向选择后按键替换、IME Done / 返回键与自定义键盘切换、360dp 窄屏、Dock / 系统安全区避让和 TalkBack 焦点。CI 编译 instrumentation 源码不代替这些真机检查。验收后再按小步进入 F6.3 / UI-2 科学输入与表达式编辑。
+
+### 28.18 F6.2c：表达式选区编辑与显式系统键盘（2026-11-29）
+
+- 在标准计算器表达式栏加入「系统键盘 / 完成」显式入口。默认保持应用内键盘和只读表达式栏；用户主动点击后才将编辑框切为可输入状态、请求焦点并显示系统 IME，未把系统键盘设为默认输入方式。
+- 为系统 IME 配置 ASCII 键盘类型与 Done action。点击 Done 或重新点击任一应用内按键时，先隐藏系统键盘并清除焦点，再把应用内按键动作交给既有 CalculatorEditorReducer；不新增第二套文本修改逻辑。
+- 选区替换继续复用 reducer：在表达式 1234 中选择 [1,3) 并点击 9，结果为 194。单行 BasicTextField 保留长表达式的完整文本，不截断输入内容。
+- 新增 3 项 Activity instrumentation 测试源码：选区范围由应用内按键替换、用户主动开启 / 关闭系统键盘、20 位表达式完整保留。当前 Android workflow 会编译这些源码，但不启动模拟器执行点击与 IME 测试。
+- Build #551（Run ID `46243361461`）完整 success：Markdown 本地链接、Android 图片资源、全量 JVM 单测、`:app:compileDebugAndroidTestKotlin`、`:app:assembleDebug`、Debug Artifact 上传和 cleanup 均通过。Artifact `zhixingapp-debug` ID `15303160909`，31,487,550 bytes。
+- 本步不修改 MathArithmeticCalculator、Tokenizer / Parser / Evaluator、任何方程 / 不等式 Solver、计算路由 / Saveable key、Liquid Glass Backdrop 或 Dock；代码仍位于 PR #92 分支，尚未合并到 main。
+
+**设备验收边界与下一步：** 目标设备仍需检查真实光标拖动与选择手柄、选区方向和应用内按键替换、系统 IME 显示 / 收起 / 返回键、长表达式自动横向浏览、360dp 窄屏、Dock 与系统安全区避让、TalkBack 焦点与标签。CI 只完成 instrumentation 测试源码编译，未执行上述设备验收。验收后再进入 UI-2 科学输入。

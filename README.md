@@ -2,13 +2,13 @@
 
 知行计算器 + 知行 AI 的全新 Android 原生应用。项目采用 Kotlin + Jetpack Compose，从原生工程和主壳开始重建，逐步迁移原计算器的数学、方程、函数、单位与化学能力；不将旧网页整体装入 WebView。
 
-> **进度核对日期：2026-11-27**  
+> **进度核对日期：2026-11-29**  
 > **仓库：** [PaleSquire71029/zhixingapp](https://github.com/PaleSquire71029/zhixingapp)  
 > **默认分支：** `main`  
 > **当前 UI 开发：** `docs/ui-first-calculator-roadmap`（PR #92，尚未合并）  
 > **当前工程版本：** 0.1.2 / versionCode 3  
 > **最近完整算法与 APK CI：** [Android Build #473](https://github.com/PaleSquire71029/zhixingapp/actions/runs/44337799622)（C5.18 最终 PR，完整 JVM 测试、Android 测试源码编译和 Debug APK 组装通过）  
-> **当前 UI 框架 CI：** [Build #549](https://github.com/PaleSquire71029/zhixingapp/actions/runs/46011425977)（PR #92 F6.2 / UI-1 标准计算器首版页面、五行键盘和 JVM 状态 / Presenter 测试完整通过；Artifact 15203873016）  
+> **当前 UI 框架 CI：** [Build #551](https://github.com/PaleSquire71029/zhixingapp/actions/runs/46243361461)（PR #92 F6.2c：编辑选区、显式系统键盘及长表达式回归测试；完整 CI success；Artifact 15303160909）
 > **文档权威规则：** [文档体系修复计划](docs/DOCUMENTATION_REPAIR_PLAN.md)；当前进度以 `docs/IMPLEMENTATION_STATUS.md` 为准。
 
 ---
@@ -37,13 +37,13 @@
 | 单位换算内核 | **C8.1–C8.7 已完成** | 九类目录、76 个线性单位、3 个温度仿射单位、统一入口及旧版回归验收 |
 | 原生单位换算页面 | **C8.8.2 交互完善已通过 CI** | 复制完整等式、清除输入、未完成数字状态、64 字符限制、窄屏纵向布局和 TalkBack 语义；真机验收按用户要求暂缓 |
 | Zhixing Flow UI 框架 | **F0–F3、F4.1–F4.5、F5.1–F5.5 已通过 CI** | 工具目录（#528）、「我的」（#530）、History（#533）、材质设置（#536）、单位换算（#539）均已迁移并接入统一刚性页面滚动；PR #92 仍 open，未合并 |
-| 计算器原生页面 / 专用输入 | **F6.2 / UI-1 首版已接入，继续完善** | CalculatorScreen、五行标准键盘、表达式状态 / Presenter 已通过 Build #549；选区 / 光标、窄屏、无障碍和真机验收仍待完善 |
+| 计算器原生页面 / 专用输入 | **F6.2 / UI-1 编辑增强已通过 Build #551** | 已接入选区替换、系统键盘显式开关和长表达式保留；新增三项 Activity 测试源码并通过 CI 编译。实际触控、IME、TalkBack、窄屏和 Dock 避让仍待目标设备验收 |
 | 函数图像 UI | **待接入** | 函数拟合、定义域和采样数据层已完成，Compose 图表页面尚未完成 |
 | 化学配平与反应预测 | **待迁移** | 旧项目已有算法参考，Android 原生迁移尚未完成 |
 | 知行 AI Android 客户端 | **待接入** | 已有接入方案，Android 客户端尚未完成 |
 | 原生账号、云历史 | **待接入** | 尚未完成 Android 端认证、持久化与云端历史接入 |
 
-**当前工作重心：Zhixing Flow F6.2 / UI-1 标准计算器首版完善。** F6.1 基线审计已完成，见 [计算器 UI 基线审计](docs/CALCULATOR_UI_BASELINE_AUDIT.md)。现已新增纯 Kotlin `CalculatorEditorState` / reducer 和 `CalculatorPresenter`，标准求值仍只调用 `MathArithmeticCalculator.calculate(source)`；并新增 `ui/screens/calculator/CalculatorScreen.kt`，接入计算 Tab。页面包含表达式编辑区、五行标准键盘（AC / 括号 / 百分号 / 四则 / 幂 / 小数 / 等号）、表达式栏退格、实时预览与提交结果 / 错误；状态通过 `rememberSaveable` 保存。Build #546 验证编辑状态 / Presenter 单测；Build #549 验证当前 CalculatorScreen、JVM 测试、androidTest 源码编译、Debug APK 和 Artifact 上传。Activity 集成测试源码没有在模拟器执行，页面光标 / 选区、窄屏、连续触控与真实视觉仍待设备验收。方程 / 不等式 Solver 暂不接入首屏；没有新增数学 Domain 或 C5.19。PR #92 仍 open、未合并。
+**当前工作重心：Zhixing Flow F6.2 / UI-1 标准计算器编辑与设备验收。** 标准计算器已接入应用内键盘和 MathArithmeticCalculator，F6.2c 又补充选区编辑、显式系统键盘切换、IME Done / 自定义按键退出路径与长表达式完整性测试。Build #551（Run ID 46243361461）完整 success，执行全部 JVM 单测、编译 Activity instrumentation 源码、组装 Debug APK 并上传 Artifact 15303160909（31,487,550 bytes）。CI 没有启动模拟器执行这些 Activity 测试；目标设备的光标拖动、软键盘覆盖、安全区、360dp 窄屏和 TalkBack 仍待验收。PR #92 仍 open、未合并，main 未包含本轮提交。没有修改数学 Domain、Solver、Backdrop 或 Dock。
 
 ---
 
@@ -147,7 +147,15 @@
 
 - F0–F3、F4.1–F4.5、F5.1–F5.5 的代码与 CI 前置条件均已完成；PR #92 仍 open、尚未合并 main。
 - F6.1 / UI-0 已完成只读代码审计，输出 `docs/CALCULATOR_UI_BASELINE_AUDIT.md`。
-- F6.2 / UI-1 已接入第一版 CalculatorScreen 和标准键盘；接下来完善光标 / 选区编辑、预览 / 错误体验与窄屏 / 无障碍验收。
+- F6.2 / UI-1 已接入第一版 CalculatorScreen 和标准键盘；后续工作按编辑器、设备验收分步推进。
+
+### 2026-11-29：F6.2c 标准计算器编辑增强
+
+- 在表达式栏增加「系统键盘 / 完成」显式入口；默认仍由应用内五行键盘输入，只有用户主动切换才请求系统 IME。
+- 系统键盘输入完成可通过 IME Done 退出；用户重新点按应用内按键时，先隐藏系统键盘并清除焦点，再由同一个纯 Kotlin reducer 更新表达式。
+- 新增 Activity instrumentation 测试源码：选区范围替换、显式系统键盘切换、长表达式完整保留；这些源码由 CI 编译，但未在模拟器或真机执行。
+- Build #551（Run ID `46243361461`）完整 success；全部 JVM 测试、Android 测试源码编译、Debug APK 组装与 Artifact 上传通过。Artifact `zhixingapp-debug` ID `15303160909`，31,487,550 bytes。
+- 不修改数学 Domain、Solver、导航路由、Glass Backdrop 或 Dock；PR #92 仍 open，尚未合并 main。
 
 ### 1. 2026-10-31：项目启动与 Android 原生基础
 
