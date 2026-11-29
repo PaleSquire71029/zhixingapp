@@ -30,6 +30,8 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -74,38 +76,39 @@ private data class CalculatorKeySpec(
     val action: CalculatorEditorAction? = null,
     val variant: ZhixingButtonVariant = ZhixingButtonVariant.SECONDARY,
     val isEquals: Boolean = false,
+    val accessibilityLabel: String? = null,
 )
 
 private val calculatorKeyRows = listOf(
     listOf(
-        CalculatorKeySpec("ac", "AC", CalculatorEditorAction.Clear, ZhixingButtonVariant.TERTIARY),
-        CalculatorKeySpec("parentheses", "()", CalculatorEditorAction.InsertParentheses, ZhixingButtonVariant.TERTIARY),
-        CalculatorKeySpec("percent", "%", CalculatorEditorAction.InsertText("%"), ZhixingButtonVariant.TERTIARY),
-        CalculatorKeySpec("divide", "÷", CalculatorEditorAction.InsertText("/"), ZhixingButtonVariant.TERTIARY),
+        CalculatorKeySpec("ac", "AC", CalculatorEditorAction.Clear, ZhixingButtonVariant.TERTIARY, accessibilityLabel = "清空表达式"),
+        CalculatorKeySpec("parentheses", "()", CalculatorEditorAction.InsertParentheses, ZhixingButtonVariant.TERTIARY, accessibilityLabel = "插入一对括号"),
+        CalculatorKeySpec("percent", "%", CalculatorEditorAction.InsertText("%"), ZhixingButtonVariant.TERTIARY, accessibilityLabel = "百分号"),
+        CalculatorKeySpec("divide", "÷", CalculatorEditorAction.InsertText("/"), ZhixingButtonVariant.TERTIARY, accessibilityLabel = "除"),
     ),
     listOf(
         CalculatorKeySpec("digit-7", "7", CalculatorEditorAction.InsertText("7")),
         CalculatorKeySpec("digit-8", "8", CalculatorEditorAction.InsertText("8")),
         CalculatorKeySpec("digit-9", "9", CalculatorEditorAction.InsertText("9")),
-        CalculatorKeySpec("multiply", "×", CalculatorEditorAction.InsertText("*"), ZhixingButtonVariant.TERTIARY),
+        CalculatorKeySpec("multiply", "×", CalculatorEditorAction.InsertText("*"), ZhixingButtonVariant.TERTIARY, accessibilityLabel = "乘"),
     ),
     listOf(
         CalculatorKeySpec("digit-4", "4", CalculatorEditorAction.InsertText("4")),
         CalculatorKeySpec("digit-5", "5", CalculatorEditorAction.InsertText("5")),
         CalculatorKeySpec("digit-6", "6", CalculatorEditorAction.InsertText("6")),
-        CalculatorKeySpec("subtract", "−", CalculatorEditorAction.InsertText("-"), ZhixingButtonVariant.TERTIARY),
+        CalculatorKeySpec("subtract", "−", CalculatorEditorAction.InsertText("-"), ZhixingButtonVariant.TERTIARY, accessibilityLabel = "减"),
     ),
     listOf(
         CalculatorKeySpec("digit-1", "1", CalculatorEditorAction.InsertText("1")),
         CalculatorKeySpec("digit-2", "2", CalculatorEditorAction.InsertText("2")),
         CalculatorKeySpec("digit-3", "3", CalculatorEditorAction.InsertText("3")),
-        CalculatorKeySpec("add", "+", CalculatorEditorAction.InsertText("+"), ZhixingButtonVariant.TERTIARY),
+        CalculatorKeySpec("add", "+", CalculatorEditorAction.InsertText("+"), ZhixingButtonVariant.TERTIARY, accessibilityLabel = "加"),
     ),
     listOf(
         CalculatorKeySpec("digit-0", "0", CalculatorEditorAction.InsertText("0")),
-        CalculatorKeySpec("decimal", ".", CalculatorEditorAction.InsertText(".")),
-        CalculatorKeySpec("power", "^", CalculatorEditorAction.InsertText("^"), ZhixingButtonVariant.TERTIARY),
-        CalculatorKeySpec("equals", "=", variant = ZhixingButtonVariant.PRIMARY, isEquals = true),
+        CalculatorKeySpec("decimal", ".", CalculatorEditorAction.InsertText("."), accessibilityLabel = "小数点"),
+        CalculatorKeySpec("power", "^", CalculatorEditorAction.InsertText("^"), ZhixingButtonVariant.TERTIARY, accessibilityLabel = "乘方"),
+        CalculatorKeySpec("equals", "=", variant = ZhixingButtonVariant.PRIMARY, isEquals = true, accessibilityLabel = "计算"),
     ),
 )
 
@@ -243,6 +246,11 @@ internal fun CalculatorScreen(
                                 else showSystemKeyboard = true
                             },
                             variant = ZhixingButtonVariant.TERTIARY,
+                            accessibilityLabel = if (showSystemKeyboard) {
+                                "关闭系统键盘并返回应用内键盘"
+                            } else {
+                                "打开系统键盘进行文本输入"
+                            },
                             modifier = Modifier
                                 .heightIn(min = 40.dp)
                                 .testTag("calculator-system-keyboard"),
@@ -251,6 +259,7 @@ internal fun CalculatorScreen(
                             label = "⌫",
                             onClick = { dispatch(CalculatorEditorAction.Backspace) },
                             variant = ZhixingButtonVariant.TERTIARY,
+                            accessibilityLabel = "退格，删除光标前的内容或当前选区",
                             modifier = Modifier
                                 .heightIn(min = 40.dp)
                                 .testTag("calculator-key-backspace"),
@@ -287,7 +296,10 @@ internal fun CalculatorScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .focusRequester(expressionFocusRequester)
-                                .testTag("calculator-expression-field"),
+                                .testTag("calculator-expression-field")
+                                .semantics {
+                                    contentDescription = "数学表达式输入框"
+                                },
                             readOnly = !showSystemKeyboard,
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(
@@ -347,6 +359,10 @@ internal fun CalculatorScreen(
                                     .weight(1f)
                                     .heightIn(min = 52.dp)
                                     .testTag("calculator-key-" + key.id),
+                                accessibilityLabel = key.accessibilityLabel ?: when {
+                                    key.id.startsWith("digit-") -> "数字 ${key.label}"
+                                    else -> key.label
+                                },
                             )
                         }
                     }
