@@ -4,6 +4,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasText
@@ -49,6 +50,34 @@ class ZhixingAppShellNavigationIntegrationTest {
         composeRule.onNode(tab("计算")).performClick()
         composeRule.onNode(tab("计算")).assertIsSelected()
         composeRule.onNodeWithText("让计算回归清晰").assertIsDisplayed()
+    }
+
+    @Test
+    fun calculatorControlsExposeClearTalkBackDescriptions() {
+        composeRule.onNode(tab("计算")).performClick()
+
+        composeRule.onNodeWithTag("calculator-expression-field")
+            .assertContentDescriptionEquals("数学表达式输入框")
+        composeRule.onNodeWithTag("calculator-key-backspace")
+            .assertContentDescriptionEquals("退格，删除光标前的内容或当前选区")
+        composeRule.onNodeWithTag("calculator-key-multiply")
+            .assertContentDescriptionEquals("乘")
+        composeRule.onNodeWithTag("calculator-key-ac")
+            .assertContentDescriptionEquals("清空表达式")
+        composeRule.onNodeWithTag("calculator-system-keyboard")
+            .assertContentDescriptionEquals("打开系统键盘进行文本输入")
+    }
+
+    @Test
+    fun calculatorSystemKeyboardButtonDescriptionTracksItsAction() {
+        composeRule.onNode(tab("计算")).performClick()
+        val keyboardButton = composeRule.onNodeWithTag("calculator-system-keyboard")
+
+        keyboardButton.assertContentDescriptionEquals("打开系统键盘进行文本输入")
+        keyboardButton.performClick()
+        keyboardButton.assertContentDescriptionEquals("关闭系统键盘并返回应用内键盘")
+        keyboardButton.performClick()
+        keyboardButton.assertContentDescriptionEquals("打开系统键盘进行文本输入")
     }
 
     @Test
