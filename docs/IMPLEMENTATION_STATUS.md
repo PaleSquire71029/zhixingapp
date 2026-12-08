@@ -1,6 +1,6 @@
 # 知行 Android App 实施状态
 
-> 最后更新：2026-11-29  
+> 最后更新：2026-12-08  
 > 当前仓库：PaleSquire71029/zhixingapp  
 > 默认分支：main  
 > 当前 UI 开发分支：docs/ui-first-calculator-roadmap（PR #92，尚未合并）  
@@ -34,12 +34,12 @@
 | 化学配平 / 反应预测 | 未迁移 | 需要原生 Kotlin 算法、守恒与条件回归 |
 | 知行 AI Android 客户端 | 未开始 | Worker 移动端安全通道、网络 / SSE、上下文面板尚未接入 |
 | 账号与云历史 | 未开始 | Android 认证、本地持久化和云端历史尚未接入 |
-| 最新 Debug APK | Build #555 | [Artifact 15303736012](https://github.com/PaleSquire71029/zhixingapp/actions/runs/46244392497/artifacts/15303736012)，31,488,590 bytes；无障碍标签版本；完整 JVM 测试、androidTest 源码编译、APK 组装和上传通过；模拟器 / 真机未执行；PR #92 尚未合并 main |
+| 最新 Debug APK | Build #557 | [Artifact 15304079106](https://github.com/PaleSquire71029/zhixingapp/actions/runs/46247397927/artifacts/15304079106)，31,488,590 bytes；F6.2e 版本；JVM 测试、androidTest 源码编译、APK 组装和上传通过；模拟器 / 真机未执行；PR #92 尚未合并 main |
 | Release AAB | 未开始 | 正式签名与发布构建尚未配置 |
 
-### 当前执行阶段（2026-11-29）
+### 当前执行阶段（核对至 2026-12-08）
 
-**当前入口为 Zhixing Flow F6.2 / Calculator UI-1 设备验收准备。** F6.2a / F6.2b 完成标准计算器首版与五行应用内键盘；F6.2c 完成选区替换、系统键盘显式开关和长表达式完整性；F6.2d 为共享按钮增加可选无障碍朗读标签，并为表达式输入框、退格、清空、运算符、数字、等号和系统键盘状态提供描述。Build #555（Run ID `46244392497`）完整 success，JVM 全量测试实际运行通过、Android instrumentation 源码编译通过、Debug APK 组装与 Artifact 上传通过；Artifact 15303736012（31,488,590 bytes）。新增两项 Activity 语义测试源码只完成编译，未在模拟器 / 真机执行。目标设备还需验收真实 TalkBack 播报、光标 / 选区手柄、IME 隐藏与返回、360dp 窄屏和 Dock / 系统安全区避让。PR #92 仍 open、尚未合并 main。
+**当前入口为 Zhixing Flow F6.2 / Calculator UI-1 设备验收准备。** F6.2a / F6.2b 已完成标准计算器首版、编辑状态 / Presenter 与五行应用内键盘；F6.2c 已完成选区替换、显式系统键盘和长表达式完整性；F6.2d 已补齐表达式栏、20 个计算键及系统键盘状态的 TalkBack 描述；F6.2e 已增加按键描述、48dp 触控目标、表达式工具栏边界和 viewport 横向边界的自动化回归约束。Build #557（Run ID `46247397927`）完整 success，JVM 全量测试、`:app:compileDebugAndroidTestKotlin`、`:app:assembleDebug` 和 Artifact 上传通过；Artifact 15304079106（31,488,590 bytes，SHA-256 `826bbad880d4e2ad101b9610a702125dd4a22e0a6b90809ae28dd3ba77621de8`）。CI 仅编译 instrumentation 测试源码，没有启动模拟器执行。当前代码阶段已具备上述交互；仍待目标设备验收真实 TalkBack 焦点 / 朗读、光标与选区手柄、IME Done / 返回键、长表达式浏览、360dp 窄屏及 Dock / 系统安全区避让。PR #92 仍 open、尚未合并 main；数学 Domain 保持稳定，不启动 C5.19。
 
 ### 初始工程检查历史快照（非当前进度）
 
