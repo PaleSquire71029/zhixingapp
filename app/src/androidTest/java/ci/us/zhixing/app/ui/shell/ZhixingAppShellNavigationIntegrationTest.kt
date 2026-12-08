@@ -17,6 +17,7 @@ import androidx.compose.ui.test.performTextInputSelection
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import ci.us.zhixing.app.MainActivity
 import org.junit.Rule
@@ -178,6 +179,20 @@ class ZhixingAppShellNavigationIntegrationTest {
     }
 
     @Test
+    fun calculatorKeypadReplacesAReverseSelectedExpressionRange() {
+        composeRule.onNode(tab("计算")).performClick()
+        val field = composeRule.onNodeWithTag("calculator-expression-field")
+
+        listOf("1", "2", "3", "4").forEach { digit ->
+            composeRule.onNodeWithTag("calculator-key-digit-$digit").performClick()
+        }
+        field.performTextInputSelection(TextRange(3, 1))
+        composeRule.onNodeWithTag("calculator-key-digit-9").performClick()
+
+        field.assertTextEquals("194")
+    }
+
+    @Test
     fun systemKeyboardIsAvailableOnlyAfterExplicitRequest() {
         composeRule.onNode(tab("计算")).performClick()
         val field = composeRule.onNodeWithTag("calculator-expression-field")
@@ -189,6 +204,21 @@ class ZhixingAppShellNavigationIntegrationTest {
 
         composeRule.onNodeWithTag("calculator-system-keyboard").assertTextEquals("完成")
         composeRule.onNodeWithTag("calculator-system-keyboard").performClick()
+        field.assertTextEquals("12+3")
+    }
+
+    @Test
+    fun systemKeyboardImeDoneReturnsToTheAppKeyboardWithoutClearingInput() {
+        composeRule.onNode(tab("计算")).performClick()
+        val field = composeRule.onNodeWithTag("calculator-expression-field")
+        val keyboardButton = composeRule.onNodeWithTag("calculator-system-keyboard")
+
+        keyboardButton.performClick()
+        field.performTextInput("12+3")
+        field.performImeAction()
+
+        keyboardButton.assertTextEquals("系统键盘")
+        keyboardButton.assertContentDescriptionEquals("打开系统键盘进行文本输入")
         field.assertTextEquals("12+3")
     }
 
