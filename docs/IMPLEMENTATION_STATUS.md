@@ -13,7 +13,7 @@
 
 ## 1. 当前项目状态
 
-**当前进度（核对至 2026-11-29）：** 数学内核 C0.1–C4.3、C5.1–C5.18、C6.1–C6.2、C7.1–C7.6、C8.1–C8.7 和 F0–F3 / F4.1–F4.5 / F5.1–F5.5 均维持既有基线。F6.2a / F6.2b 标准计算器首版经 Build #549 验证；F6.2c 选区编辑 / 系统键盘 / 长表达式经 Build #551 验证；F6.2d TalkBack 描述经 Build #555 验证；F6.2e 新增 20 键语义、48dp 触控尺寸和面板 / viewport 横向边界回归测试。Build #557（Run ID `46247397927`）完整 success，Artifact 15304079106（31,488,590 bytes，SHA-256 `826bbad880d4e2ad101b9610a702125dd4a22e0a6b90809ae28dd3ba77621de8`）；全量 JVM 测试、Android instrumentation 源码编译、Debug APK 组装和上传均通过。CI 未启动模拟器执行这些 Activity 测试。PR #92 仍 open、未合并，`main` 仍为 `165a0ca2ff77aeae0868d8dbd2087c09cd9e6260`。
+**当前进度（核对至 2026-12-08）：** 数学内核 C0.1–C4.3、C5.1–C5.18、C6.1–C6.2、C7.1–C7.6、C8.1–C8.7 和 F0–F3 / F4.1–F4.5 / F5.1–F5.5 均维持既有基线。F6.2a / F6.2b 标准计算器首版经 Build #549 验证；F6.2c 选区编辑 / 系统键盘 / 长表达式经 Build #551 验证；F6.2d TalkBack 描述经 Build #555 验证；F6.2e 新增 20 键语义、48dp 触控尺寸和面板 / viewport 横向边界回归测试。Build #557（Run ID `46247397927`）完整 success，Artifact 15304079106（31,488,590 bytes，SHA-256 `826bbad880d4e2ad101b9610a702125dd4a22e0a6b90809ae28dd3ba77621de8`）；全量 JVM 测试、Android instrumentation 源码编译、Debug APK 组装和上传均通过。CI 未启动模拟器执行这些 Activity 测试。PR #92 仍 open、未合并，`main` 仍为 `165a0ca2ff77aeae0868d8dbd2087c09cd9e6260`。
 
 | 项目 | 状态 | 说明 |
 |---|---|---|
@@ -44,7 +44,7 @@
 ### 28.21 F6.2f：反向选区与 IME Done 页面回归覆盖（2026-12-08）
 
 - 扩展 `ZhixingAppShellNavigationIntegrationTest` 两项 Activity instrumentation 测试源码：
-  - 使用反向 `TextRange(3, 1)` 选择表达式 `1234)，再由应用内数字键 9 替换，预期仍为 `194`，确保页面层不只支持正向选区。
+  - 使用反向 `TextRange(3, 1)` 选择表达式 `1234`，再由应用内数字键 9 替换，预期仍为 `194`，确保页面层不只支持正向选区。
   - 显式开启系统键盘、输入 `12+3` 并触发 IME Done，检查工具栏返回「系统键盘」状态、恢复对应无障碍描述，且表达式不丢失。
 - 代码提交：`ac96e7813556f30e7eddfdeb703224a658628207`。
 - 当前未取得该提交对应的 GitHub Actions workflow run 或 commit status；因此这两项 instrumentation 测试仅记录为已添加源码，**待 CI 编译验证**。Build #557（Run ID `46247397927`）仍是上一版 F6.2e 的最后一次确认成功构建，不代表 F6.2f 已通过。
