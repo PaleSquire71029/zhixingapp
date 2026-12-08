@@ -28,7 +28,7 @@
 | 单位换算 Domain | C8.1–C8.7 已完成 | 九类目录、76 个线性单位、3 个温度仿射单位、统一入口与旧版兼容性回归 |
 | 原生单位换算页面 | C8.8.2 交互完善已通过 CI；真机验收暂缓 | 完整等式复制、清除、输入中间态 / 长度边界、窄屏纵向选择、TalkBack 语义；Build #428 成功；未执行设备验收 |
 | UI 框架重建 | **F0–F3、F4.1–F4.5、F5.1–F5.5 均通过 CI** | App Shell / 导航回归通过（#525）；工具目录 / 我的 / History / Material Settings / Unit Converter 均已迁移（#528 / #530 / #533 / #536 / #539） |
-| 完整计算器主页面 | **F6.2 / UI-1 输入增强与 TalkBack 描述已通过 Build #555** | 标准键盘、选区替换、显式系统键盘、长表达式、控件朗读标签均已接入；真实光标 / IME / TalkBack / 360dp 窄屏和设备验收仍待完成 |
+| 完整计算器主页面 | **F6.2 / UI-1 实现到 F6.2e，回归测试补充中** | 标准键盘、正反向选区替换、显式系统键盘、长表达式、TalkBack 标签、20 键 48dp / 横向边界约束已实现；F6.2f 新增 IME Done 与反向选区页面级测试源码，待新 CI 验证；真实设备验收仍待完成 |
 | 专用数学输入 / QuestionDocument | 分阶段实施 | 先交付基础表达式编辑与应用内键盘；复杂题目文档、嵌套模板和符号搜索排在 UI-9 |
 | 函数图像 UI | 未完成；UI-7 规划中 | 首轮接入现有拟合 / 采样；Compose 曲线、坐标轴、视口和交互待实现 |
 | 化学配平 / 反应预测 | 未迁移 | 需要原生 Kotlin 算法、守恒与条件回归 |
@@ -40,6 +40,17 @@
 ### 当前执行阶段（核对至 2026-12-08）
 
 **当前入口为 Zhixing Flow F6.2 / Calculator UI-1 设备验收准备。** F6.2a / F6.2b 已完成标准计算器首版、编辑状态 / Presenter 与五行应用内键盘；F6.2c 已完成选区替换、显式系统键盘和长表达式完整性；F6.2d 已补齐表达式栏、20 个计算键及系统键盘状态的 TalkBack 描述；F6.2e 已增加按键描述、48dp 触控目标、表达式工具栏边界和 viewport 横向边界的自动化回归约束。Build #557（Run ID `46247397927`）完整 success，JVM 全量测试、`:app:compileDebugAndroidTestKotlin`、`:app:assembleDebug` 和 Artifact 上传通过；Artifact 15304079106（31,488,590 bytes，SHA-256 `826bbad880d4e2ad101b9610a702125dd4a22e0a6b90809ae28dd3ba77621de8`）。CI 仅编译 instrumentation 测试源码，没有启动模拟器执行。当前代码阶段已具备上述交互；仍待目标设备验收真实 TalkBack 焦点 / 朗读、光标与选区手柄、IME Done / 返回键、长表达式浏览、360dp 窄屏及 Dock / 系统安全区避让。PR #92 仍 open、尚未合并 main；数学 Domain 保持稳定，不启动 C5.19。
+
+### 28.21 F6.2f：反向选区与 IME Done 页面回归覆盖（2026-12-08）
+
+- 扩展 `ZhixingAppShellNavigationIntegrationTest` 两项 Activity instrumentation 测试源码：
+  - 使用反向 `TextRange(3, 1)` 选择表达式 `1234)，再由应用内数字键 9 替换，预期仍为 `194`，确保页面层不只支持正向选区。
+  - 显式开启系统键盘、输入 `12+3` 并触发 IME Done，检查工具栏返回「系统键盘」状态、恢复对应无障碍描述，且表达式不丢失。
+- 代码提交：`ac96e7813556f30e7eddfdeb703224a658628207`。
+- 当前未取得该提交对应的 GitHub Actions workflow run 或 commit status；因此这两项 instrumentation 测试仅记录为已添加源码，**待 CI 编译验证**。Build #557（Run ID `46247397927`）仍是上一版 F6.2e 的最后一次确认成功构建，不代表 F6.2f 已通过。
+- 未修改生产 CalculatorScreen、EditorReducer、Parser / Evaluator、数学 Domain、Backdrop、Dock 或导航；没有执行模拟器 / 真机测试。
+
+**下一步：** 确认 F6.2f 的新增 androidTest 源码编译通过后，再安排目标设备验收真实光标 / 选区手柄、IME Done / 返回、TalkBack 焦点与朗读、360dp 窄屏及 Dock 避让。UI-1 的设备验收完成前，不启动 C5.19 或其他数学扩展。
 
 ### 初始工程检查历史快照（非当前进度）
 
