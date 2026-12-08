@@ -8,7 +8,7 @@
 
 本文定义 UI 框架稳定后的计算器页面与功能迁移顺序。**前置条件是先完成 [ZHIXING_DESIGN_SYSTEM_REBUILD_PLAN.md](./ZHIXING_DESIGN_SYSTEM_REBUILD_PLAN.md) 的 F0–F7。** 当前阶段任务优先级和真实完成状态以 [IMPLEMENTATION_STATUS.md](./IMPLEMENTATION_STATUS.md) 为准；已有数学算法契约和历史实现细节仍由 [CALCULATOR_CORE_MIGRATION_PLAN.md](./CALCULATOR_CORE_MIGRATION_PLAN.md) 维护。
 
-> **当前状态（2026-11-29）：** Zhixing Flow F0–F3、F4.1–F4.5 与 F5.1–F5.5 均已有代码与 CI 验证；F3 设备体验由用户确认无问题。F6.1 / UI-0 审计已完成；F6.2 / UI-1 标准计算器、选区替换、显式系统键盘、长表达式、TalkBack 标签和键盘布局约束均已有代码与 CI 验证。Build #557（Run ID `46247397927`）完整 success：新增 Activity 测试源码覆盖 20 键描述、48dp 触控尺寸及控件横向边界，但 CI 未启动模拟器执行。仍需目标设备验收实际焦点、朗读顺序、光标选择手柄、IME 行为、360dp 窄屏和 Dock 避让。数学 Domain 保持稳定，不新增 C5.19 等题型。
+> **当前状态（核对至 2026-12-08）：** Zhixing Flow F0–F3、F4.1–F4.5 与 F5.1–F5.5 均已有代码与 CI 验证；F3 设备体验由用户确认无问题。F6.1 / UI-0 审计已完成；F6.2 / UI-1 标准计算器、选区替换、显式系统键盘、长表达式、TalkBack 标签和键盘布局约束均已有代码与 CI 验证。Build #557（Run ID `46247397927`）完整 success：新增 Activity 测试源码覆盖 20 键描述、48dp 触控尺寸及控件横向边界，但 CI 未启动模拟器执行。仍需目标设备验收实际焦点、朗读顺序、光标选择手柄、IME 行为、360dp 窄屏和 Dock 避让。数学 Domain 保持稳定，不新增 C5.19 等题型。
 
 ---
 
@@ -227,9 +227,9 @@ UI 只负责呈现；状态的判定来源是 domain / adapter 的明确结果�
 
 **目标：** 把「计算」变成真正的主计算器页面，打开后就可以输入。
 
-**当前已实现（F6.2 首版 / Build #549）：** 计算 Tab 已挂载 `CalculatorScreen`；纯 Kotlin `CalculatorEditorState` / reducer 与 `CalculatorPresenter` 已完成；表达式区保存文本 / UTF-16 选区并默认不弹系统键盘；五行应用内键盘包含 AC、括号、百分号、四则、数字、小数、幂和等号，退格置于表达式栏；结果支持实时预览、等号提交和错误提示。Build #546 的 16 项编辑状态 / Presenter JVM 测试通过；Build #549 页面 / 键盘当前版本通过 JVM tests、androidTest 源码编译和 APK 构建。Activity instrumentation 测试源码未在模拟器执行。
+**当前已实现（F6.2a–F6.2e / Build #557）：** 计算 Tab 已挂载 `CalculatorScreen`；纯 Kotlin `CalculatorEditorState` / reducer 与 `CalculatorPresenter` 已完成；支持光标 / 正反向选区、应用内按键替换 / 删除、成对括号；默认使用五行应用内标准键盘，系统键盘需用户主动打开；单行表达式栏保留长文本并可在内部横向浏览；结果支持实时预览、等号提交和错误提示。计算键、表达式栏、退格和系统键盘状态均有 TalkBack 描述。Build #546 的 16 项编辑状态 / Presenter JVM 测试、Build #551 的选区 / IME / 长文本源码测试、Build #555 的语义测试与 Build #557 的 20 键描述 / 48dp 触控目标 / 面板和 viewport 边界测试均有 CI 记录。Build #557（Run ID `46247397927`）完整 success，Artifact 15304079106。CI 只编译 Activity instrumentation 源码，不启动模拟器执行这些测试。
 
-**仍待完成：** 长表达式内部浏览、光标 / 选区点击与拖动、完整替换 / 删除边界、系统键盘显式入口、TalkBack 与窄屏触控验收；这些仍属于 UI-1，不提前标记为整体完成。
+**代码实现已覆盖：** 长表达式保留、选区编辑、应用内按键替换 / 删除、显式系统键盘入口、按键朗读标签与 48dp / 横向边界自动化约束。**仍待完成的是目标设备验收，而不是把这些已实现功能重新列为待开发：** 真实光标 / 选区手柄、连续点按、IME Done / 返回、TalkBack 焦点顺序与播报、360dp 窄屏，以及 Dock / 系统安全区避让。当前 CI 未执行模拟器 / 真机 instrumentation 测试。
 
 页面组成：
 
@@ -750,4 +750,4 @@ UI 只负责呈现；状态的判定来源是 domain / adapter 的明确结果�
 
 ### 当前下一步
 
-F6.1 / **UI-0：代码与页面基线盘点** 已完成。F6.2 / **UI-1：标准计算器首版、编辑增强、TalkBack 描述与键盘布局回归约束** 已由 Build #557 验证：支持五行应用内键盘、选区替换、显式系统键盘、长表达式与完整按键朗读标签；新增自动化源码检查全部 20 个键的无障碍名称、48dp 触控尺寸、viewport 横向边界及表达式工具栏控件边界。当前下一步仍是目标设备验收：真实 TalkBack 焦点与朗读顺序、选区手柄与按键替换、IME Done / 返回键、长表达式浏览、360dp 窄屏、Dock 与系统安全区避让。Activity instrumentation 测试源码只完成编译，没有在模拟器 / 真机执行。验收稳定后再进入 UI-2 科学输入；在 UI-10 完成前不主动开启 C5.19 等数学扩展任务。
+F6.1 / **UI-0：代码与页面基线盘点** 已完成。F6.2 / **UI-1：标准计算器、编辑增强、系统键盘入口、TalkBack 描述和布局回归约束** 已由 Build #557 验证。下一步不再重复实现这些功能，而是进行目标设备验收：真实 TalkBack 焦点 / 朗读、光标 / 选区手柄、IME Done / 返回、长表达式浏览、360dp 窄屏和 Dock / 系统安全区避让。Activity instrumentation 测试源码只完成编译，没有在模拟器 / 真机执行。设备验收通过后再进入 UI-2 科学输入；在 UI-10 完成前不主动开启 C5.19 等数学扩展任务。
