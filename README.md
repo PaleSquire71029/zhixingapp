@@ -2,7 +2,7 @@
 
 知行计算器 + 知行 AI 的全新 Android 原生应用。项目采用 Kotlin + Jetpack Compose，从原生工程和主壳开始重建，逐步迁移原计算器的数学、方程、函数、单位与化学能力；不将旧网页整体装入 WebView。
 
-> **进度核对日期：2026-11-29**  
+> **进度核对日期：2026-12-08**  
 > **仓库：** [PaleSquire71029/zhixingapp](https://github.com/PaleSquire71029/zhixingapp)  
 > **默认分支：** `main`  
 > **当前 UI 开发：** `docs/ui-first-calculator-roadmap`（PR #92，尚未合并）  
@@ -48,6 +48,14 @@
 ---
 
 ## 项目进展时间线
+
+### 2026-12-08：F6.2 标准计算器实现状态复核
+
+- 核对 PR #92 当前分支的 F6.2a–F6.2e 实现与验收记录：标准计算器页面、编辑 reducer / Presenter、五行应用内键盘、选区替换、显式系统键盘、长表达式保留、TalkBack 标签及键盘尺寸 / 横向边界回归约束均已提交。
+- 最新完整 CI 为 Build #557（Run ID `46247397927`），Debug Artifact 15304079106（31,488,590 bytes）；JVM 测试、Android instrumentation 源码编译、Debug APK 组装和上传通过。
+- CI 未启动模拟器执行 instrumentation 测试。真实设备上的 TalkBack 焦点与朗读、光标 / 选区手柄、IME Done / 返回、360dp 窄屏和 Dock / 系统安全区避让仍待验收。
+- PR #92 仍 open，以上 UI 改动尚未合并到 `main`；暂不恢复 C5.19 等数学题型扩展。
+
 
 ### 2026-11-21：Zhixing Flow F2 核心组件库与 Design Gallery
 
