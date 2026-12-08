@@ -1,6 +1,6 @@
 # 知行 Android App 项目操作指南与历史交接记录
 
-> **核对日期：2026-11-27（UTC+8）**  
+> **核对日期：2026-12-08（UTC+8）**  
 > **仓库：** PaleSquire71029/zhixingapp  
 > **默认分支：** main  
 > **当前 UI 开发分支：** `docs/ui-first-calculator-roadmap`（PR #92，尚未合并）  
@@ -10,7 +10,7 @@
 
 ## 1. 先看结论
 
-本项目采用 Android 原生 Kotlin + Jetpack Compose，普通本地计算不强制登录；Zhixing Flow F0–F3、F4.1–F4.5 与 F5.1–F5.5 均有 CI 通过记录。F5 页面已迁入 `ui/screens/...`；单位换算仍保留原 Presenter / Formatter / Domain 和五组 `rememberSaveable` 状态，设备验收另行进行。F6.1 已完成计算器真实代码基线盘点，标准计算入口、Parser grammar、typed result、Solver / function 模型、JVM 测试和可复用 UI 组件见 [CALCULATOR_UI_BASELINE_AUDIT.md](./CALCULATOR_UI_BASELINE_AUDIT.md)。当前下一步 F6.2 / UI-1 标准计算主页骨架；不会复制算法或在首版暴露未连接字符串适配器的方程 / 不等式 Solver。PR #92 仍 open，main 尚未合并。
+本项目采用 Android 原生 Kotlin + Jetpack Compose，普通本地计算不强制登录；Zhixing Flow F0–F3、F4.1–F4.5 与 F5.1–F5.5 均有 CI 通过记录。F5 页面已迁入 `ui/screens/...`；单位换算仍保留原 Presenter / Formatter / Domain 和五组 `rememberSaveable` 状态，设备验收另行进行。F6.1 已完成计算器真实代码基线盘点；F6.2a–F6.2e 已完成标准计算器首版、编辑状态 / Presenter、选区替换、显式系统键盘、长表达式、TalkBack 描述和布局边界回归约束。最新 Build #557（Run ID `46247397927`）完整 success，Artifact 15304079106；但 CI 只编译 Activity instrumentation 测试源码，没有运行模拟器或真机测试。当前剩余重点是目标设备上的真实焦点 / 朗读、选区手柄、IME Done / 返回、360dp 窄屏与 Dock 避让验收。PR #92 仍 open，以上 UI 尚未合并 main。
 
 **本文件是开发与交接方法手册，不是进度账本。** 当前代码实现、构建 / Artifact、真机验收和下一步只在 [IMPLEMENTATION_STATUS.md](./IMPLEMENTATION_STATUS.md) 记录；当前计算器任务顺序以 [CALCULATOR_UI_FIRST_ROADMAP.md](./CALCULATOR_UI_FIRST_ROADMAP.md) 为准；既有 C0–C8 数学内核的算法契约和历史验收见 [CALCULATOR_CORE_MIGRATION_PLAN.md](./CALCULATOR_CORE_MIGRATION_PLAN.md)。长期产品范围见 [ANDROID_APP_MASTER_PLAN.md](./ANDROID_APP_MASTER_PLAN.md) 与各专项规划。
 
