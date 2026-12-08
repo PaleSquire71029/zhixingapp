@@ -43,7 +43,7 @@
 | 知行 AI Android 客户端 | **待接入** | 已有接入方案，Android 客户端尚未完成 |
 | 原生账号、云历史 | **待接入** | 尚未完成 Android 端认证、持久化与云端历史接入 |
 
-**当前工作重心：Zhixing Flow F6.2 / UI-1 目标设备验收准备。** F6.2c 完成选区编辑、显式系统键盘和长表达式；F6.2d 为表达式输入框与全部计算键提供 TalkBack 描述；F6.2e 新增一项 Activity 回归源码，逐一检查 20 个计算键的标签、至少 48dp 的触控尺寸、键盘区域不超出页面 viewport，以及系统键盘 / 退格控件不超出表达式面板。Build #557（Run ID `46247397927`）完整 success：全量 JVM 测试、`:app:compileDebugAndroidTestKotlin`、`:app:assembleDebug` 和 Artifact 上传通过；Artifact 15304079106（31,488,590 bytes，SHA-256 `826bbad880d4e2ad101b9610a702125dd4a22e0a6b90809ae28dd3ba77621de8`）。CI 只编译 instrumentation 测试源码，没有启动模拟器执行。PR #92 仍 open、未合并，main 不包含本轮修改。目标设备仍需检查真实 TalkBack、焦点顺序、光标 / 选区手柄、IME 返回 / Done、360dp 窄屏和 Dock 避让。
+**当前工作重心：Zhixing Flow F6.2 / UI-1 回归完善与目标设备验收。** F6.2a–F6.2e 已实现标准计算器、编辑 / 选区替换、显式系统键盘、长表达式、TalkBack 描述及键盘布局边界约束。Build #557（Run ID `46247397927`）是目前最后一次已确认完整 success：全量 JVM 测试、`:app:compileDebugAndroidTestKotlin`、`:app:assembleDebug` 和 Artifact 上传通过；Artifact 15304079106（31,488,590 bytes）。F6.2f 又补充反向选区替换、系统键盘 IME Done 后回归应用内键盘且保留表达式的 Activity 测试源码；该提交尚无可确认的新 Actions 结果，不能记为 CI 通过。所有 Activity instrumentation 源码仍未在模拟器 / 真机执行。PR #92 仍 open、未合并，main 不包含本轮修改。目标设备仍需检查真实 TalkBack、焦点顺序、光标 / 选区手柄、IME 返回 / Done、360dp 窄屏和 Dock 避让。
 
 ---
 
