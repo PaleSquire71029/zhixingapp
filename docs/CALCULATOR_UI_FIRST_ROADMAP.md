@@ -8,7 +8,7 @@
 
 本文定义 UI 框架稳定后的计算器页面与功能迁移顺序。**前置条件是先完成 [ZHIXING_DESIGN_SYSTEM_REBUILD_PLAN.md](./ZHIXING_DESIGN_SYSTEM_REBUILD_PLAN.md) 的 F0–F7。** 当前阶段任务优先级和真实完成状态以 [IMPLEMENTATION_STATUS.md](./IMPLEMENTATION_STATUS.md) 为准；已有数学算法契约和历史实现细节仍由 [CALCULATOR_CORE_MIGRATION_PLAN.md](./CALCULATOR_CORE_MIGRATION_PLAN.md) 维护。
 
-> **当前状态（核对至 2026-12-08）：** Zhixing Flow F0–F3、F4.1–F4.5 与 F5.1–F5.5 均已有代码与 CI 验证；F3 设备体验由用户确认无问题。F6.1 / UI-0 审计已完成；F6.2 / UI-1 标准计算器、选区替换、显式系统键盘、长表达式、TalkBack 标签和键盘布局约束均已有代码与 CI 验证。Build #557（Run ID `46247397927`）完整 success：新增 Activity 测试源码覆盖 20 键描述、48dp 触控尺寸及控件横向边界，但 CI 未启动模拟器执行。仍需目标设备验收实际焦点、朗读顺序、光标选择手柄、IME 行为、360dp 窄屏和 Dock 避让。数学 Domain 保持稳定，不新增 C5.19 等题型。
+> **当前状态（核对至 2026-12-12）：** Zhixing Flow F0–F3、F4.1–F4.5 与 F5.1–F5.5 均已有代码与 CI 验证；F3 设备体验由用户确认无问题。F6.1 / UI-0 审计已完成；F6.2 / UI-1 标准计算器、选区替换、显式系统键盘、长表达式、TalkBack 标签和键盘布局约束已实现；Build #557（Run ID `46247397927`）是 F6.2e 最后一次确认成功的 CI。F6.2f 新增反向选区 / IME Done 页面测试源码；F6.2g 修复括号包裹反向选区时方向丢失，并新增 3 项 JVM 测试。F6.2f / F6.2g 新提交尚无可确认的 Actions 运行结果，不能沿用 Build #557 作为验证。仍需目标设备验收实际焦点、朗读顺序、光标选择手柄、IME 行为、360dp 窄屏和 Dock 避让。数学 Domain 保持稳定，不新增 C5.19 等题型。
 
 ---
 
@@ -227,9 +227,9 @@ UI 只负责呈现；状态的判定来源是 domain / adapter 的明确结果�
 
 **目标：** 把「计算」变成真正的主计算器页面，打开后就可以输入。
 
-**当前已实现（F6.2a–F6.2e / Build #557）：** 计算 Tab 已挂载 `CalculatorScreen`；纯 Kotlin `CalculatorEditorState` / reducer 与 `CalculatorPresenter` 已完成；支持光标 / 正反向选区、应用内按键替换 / 删除、成对括号；默认使用五行应用内标准键盘，系统键盘需用户主动打开；单行表达式栏保留长文本并可在内部横向浏览；结果支持实时预览、等号提交和错误提示。计算键、表达式栏、退格和系统键盘状态均有 TalkBack 描述。Build #546 的 16 项编辑状态 / Presenter JVM 测试、Build #551 的选区 / IME / 长文本源码测试、Build #555 的语义测试与 Build #557 的 20 键描述 / 48dp 触控目标 / 面板和 viewport 边界测试均有 CI 记录。Build #557（Run ID `46247397927`）完整 success，Artifact 15304079106。CI 只编译 Activity instrumentation 源码，不启动模拟器执行这些测试。
+**当前已实现（F6.2a–F6.2g，最新改动待 CI）：** 计算 Tab 已挂载 `CalculatorScreen`；纯 Kotlin `CalculatorEditorState` / reducer 与 `CalculatorPresenter` 已完成；支持光标 / 正反向选区、应用内按键替换 / 删除、成对括号；默认使用五行应用内标准键盘，系统键盘需用户主动打开；单行表达式栏保留长文本并可在内部横向浏览；结果支持实时预览、等号提交和错误提示。计算键、表达式栏、退格和系统键盘状态均有 TalkBack 描述。Build #546 的 16 项编辑状态 / Presenter JVM 测试、Build #551 的选区 / IME / 长文本源码测试、Build #555 的语义测试与 Build #557 的 20 键描述 / 48dp 触控目标 / 面板和 viewport 边界测试均有 CI 记录。Build #557（Run ID `46247397927`）完整 success，Artifact 15304079106，仅证明 F6.2e 版本通过。F6.2f 新增反向选区 / IME Done 页面测试源码；F6.2g 修复包裹反向选区时保留方向，并新增反向包裹、反向选区退格、Unicode 代理对前向删除 3 项 JVM 测试。最新两个提交尚无可确认的 Actions 运行结果。CI 只编译 Activity instrumentation 源码，不启动模拟器执行这些测试。
 
-**代码实现已覆盖：** 长表达式保留、正反向选区编辑、应用内按键替换 / 删除、显式系统键盘入口、按键朗读标签与 48dp / 横向边界自动化约束。F6.2f 新增页面级测试源码覆盖反向选区被应用内按键替换，以及 IME Done 后回到应用内键盘并保留输入；该新增测试仍待 CI 编译验证。**仍待完成的是目标设备验收，而不是把这些已实现功能重新列为待开发：** 真实光标 / 选区手柄、连续点按、IME Done / 返回、TalkBack 焦点顺序与播报、360dp 窄屏，以及 Dock / 系统安全区避让。当前 CI 未执行模拟器 / 真机 instrumentation 测试。
+**代码实现已覆盖：** 长表达式保留、正反向选区编辑、应用内按键替换 / 删除、显式系统键盘入口、按键朗读标签与 48dp / 横向边界自动化约束。F6.2f 新增页面级测试源码覆盖反向选区被应用内按键替换，以及 IME Done 后回到应用内键盘并保留输入；F6.2g 修复成对括号包裹反向选区后方向丢失，并新增 3 项 JVM 回归测试。F6.2f / F6.2g 新增测试和修复仍待 CI 验证。**仍待完成的是目标设备验收，而不是把这些已实现功能重新列为待开发：** 真实光标 / 选区手柄、连续点按、IME Done / 返回、TalkBack 焦点顺序与播报、360dp 窄屏，以及 Dock / 系统安全区避让。当前 CI 未执行模拟器 / 真机 instrumentation 测试。
 
 页面组成：
 
