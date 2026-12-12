@@ -154,6 +154,45 @@ class CalculatorEditorStateTest {
     }
 
     @Test
+    fun insertionAtBoundaryInsideSurrogatePairReplacesWholeCodePoint() {
+        val result = CalculatorEditorReducer.reduce(
+            CalculatorEditorState(text = "1😀2", selectionStart = 2),
+            CalculatorEditorAction.InsertText("x"),
+        )
+
+        assertEquals("1x2", result.text)
+        assertEquals(2, result.selectionStart)
+        assertEquals(2, result.selectionEnd)
+        assertTrue(result.text.none { it.isSurrogate() })
+    }
+
+    @Test
+    fun partialSurrogateSelectionIsExpandedBeforeReplacement() {
+        val result = CalculatorEditorReducer.reduce(
+            CalculatorEditorState(text = "1😀2", selectionStart = 1, selectionEnd = 2),
+            CalculatorEditorAction.InsertText("x"),
+        )
+
+        assertEquals("1x2", result.text)
+        assertEquals(2, result.selectionStart)
+        assertEquals(2, result.selectionEnd)
+        assertTrue(result.text.none { it.isSurrogate() })
+    }
+
+    @Test
+    fun parenthesesDoNotSplitSurrogatePairAtCaret() {
+        val result = CalculatorEditorReducer.reduce(
+            CalculatorEditorState(text = "1😀2", selectionStart = 2),
+            CalculatorEditorAction.InsertParentheses,
+        )
+
+        assertEquals("1(😀)2", result.text)
+        assertEquals(2, result.selectionStart)
+        assertEquals(4, result.selectionEnd)
+        assertTrue(result.hasSelection)
+    }
+
+    @Test
     fun clearResetsTextAndSelectionAndEmptyInsertionIsANoOp() {
         val state = CalculatorEditorState(text = "123", selectionStart = 1, selectionEnd = 2)
         val cleared = CalculatorEditorReducer.reduce(state, CalculatorEditorAction.Clear)
