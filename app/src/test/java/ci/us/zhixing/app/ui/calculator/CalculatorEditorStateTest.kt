@@ -193,6 +193,57 @@ class CalculatorEditorStateTest {
     }
 
     @Test
+    fun reverseSelectionWrapReplaceAndBackspaceRemainConsistent() {
+        val wrapped = CalculatorEditorReducer.reduce(
+            CalculatorEditorState(text = "12+34", selectionStart = 4, selectionEnd = 1),
+            CalculatorEditorAction.InsertParentheses,
+        )
+        assertEquals("(12+34)", wrapped.text)
+        assertEquals(5, wrapped.selectionStart)
+        assertEquals(2, wrapped.selectionEnd)
+
+        val replaced = CalculatorEditorReducer.reduce(
+            wrapped,
+            CalculatorEditorAction.InsertText("x"),
+        )
+        assertEquals("(1x4)", replaced.text)
+        assertEquals(3, replaced.selectionStart)
+        assertEquals(3, replaced.selectionEnd)
+
+        val deleted = CalculatorEditorReducer.reduce(
+            replaced,
+            CalculatorEditorAction.Backspace,
+        )
+        assertEquals("(14)", deleted.text)
+        assertEquals(2, deleted.selectionStart)
+        assertEquals(2, deleted.selectionEnd)
+    }
+
+    @Test
+    fun repeatedCaretMovesAndEditsKeepSelectionWithinCurrentExpression() {
+        var state = CalculatorEditorState(text = "12345", selectionStart = 2)
+        state = CalculatorEditorReducer.reduce(
+            state,
+            CalculatorEditorAction.SetSelection(start = 4, end = 1),
+        )
+        assertEquals(4, state.selectionStart)
+        assertEquals(1, state.selectionEnd)
+
+        state = CalculatorEditorReducer.reduce(state, CalculatorEditorAction.InsertText("ab"))
+        assertEquals("1ab5", state.text)
+        assertEquals(3, state.selectionStart)
+        assertEquals(3, state.selectionEnd)
+
+        state = CalculatorEditorReducer.reduce(state, CalculatorEditorAction.SetSelection(1, 3))
+        state = CalculatorEditorReducer.reduce(state, CalculatorEditorAction.DeleteForward)
+        assertEquals("15", state.text)
+        assertEquals(1, state.selectionStart)
+        assertEquals(1, state.selectionEnd)
+        assertTrue(state.selectionStart in 0..state.text.length)
+        assertTrue(state.selectionEnd in 0..state.text.length)
+    }
+
+    @Test
     fun clearResetsTextAndSelectionAndEmptyInsertionIsANoOp() {
         val state = CalculatorEditorState(text = "123", selectionStart = 1, selectionEnd = 2)
         val cleared = CalculatorEditorReducer.reduce(state, CalculatorEditorAction.Clear)
