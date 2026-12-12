@@ -8,7 +8,8 @@
 > **当前 UI 开发：** `docs/ui-first-calculator-roadmap`（PR #92，尚未合并）  
 > **当前工程版本：** 0.1.2 / versionCode 3  
 > **最近完整算法与 APK CI：** [Android Build #473](https://github.com/PaleSquire71029/zhixingapp/actions/runs/44337799622)（C5.18 最终 PR，完整 JVM 测试、Android 测试源码编译和 Debug APK 组装通过）  
-> **当前 UI 框架 CI：** [Build #557](https://github.com/PaleSquire71029/zhixingapp/actions/runs/46247397927)（PR #92 F6.2e：20 个计算键无障碍标签、48dp 触控目标和面板边界回归；完整 CI success；Artifact 15304079106）
+> **最近已确认完整 CI：** [Build #566](https://github.com/PaleSquire71029/zhixingapp/actions/runs/48953822512)（F6.2h，完整 success）  
+> **当前验证中：** [Build #569](https://github.com/PaleSquire71029/zhixingapp/actions/runs/48954040089)（F6.2i）与 [Build #571](https://github.com/PaleSquire71029/zhixingapp/actions/runs/48954297466)（F6.2j）
 > **文档权威规则：** [文档体系修复计划](docs/DOCUMENTATION_REPAIR_PLAN.md)；当前进度以 `docs/IMPLEMENTATION_STATUS.md` 为准。
 
 ---
@@ -37,13 +38,13 @@
 | 单位换算内核 | **C8.1–C8.7 已完成** | 九类目录、76 个线性单位、3 个温度仿射单位、统一入口及旧版回归验收 |
 | 原生单位换算页面 | **C8.8.2 交互完善已通过 CI** | 复制完整等式、清除输入、未完成数字状态、64 字符限制、窄屏纵向布局和 TalkBack 语义；真机验收按用户要求暂缓 |
 | Zhixing Flow UI 框架 | **F0–F3、F4.1–F4.5、F5.1–F5.5 已通过 CI** | 工具目录（#528）、「我的」（#530）、History（#533）、材质设置（#536）、单位换算（#539）均已迁移并接入统一刚性页面滚动；PR #92 仍 open，未合并 |
-| 计算器原生页面 / 专用输入 | **F6.2 / UI-1 已实现到 F6.2g，新增单测待 CI** | 标准键盘、正反向选区替换、显式系统键盘、长表达式、TalkBack 描述和 48dp / 横向边界约束已接入；F6.2g 修复成对括号包裹反向选区时的方向丢失，并新增反向选区与 Unicode 前向删除单测。最新完整 CI 仍为 Build #557；新提交尚无 Actions 结果，设备验收未完成 |
+| 计算器原生页面 / 专用输入 | **F6.2 / UI-1 已实现到 F6.2j，CI 验证中** | 标准编辑、选区方向 / Unicode 代理对边界和 18 项编辑状态测试已提交；F6.2j 修复空态提示挤压输入框宽度的问题并新增布局 instrumentation 断言。Build #566 已通过；#569 / #571 仍运行中，设备验收未完成 |
 | 函数图像 UI | **待接入** | 函数拟合、定义域和采样数据层已完成，Compose 图表页面尚未完成 |
 | 化学配平与反应预测 | **待迁移** | 旧项目已有算法参考，Android 原生迁移尚未完成 |
 | 知行 AI Android 客户端 | **待接入** | 已有接入方案，Android 客户端尚未完成 |
 | 原生账号、云历史 | **待接入** | 尚未完成 Android 端认证、持久化与云端历史接入 |
 
-**当前工作重心：Zhixing Flow F6.2 / UI-1 回归完善与目标设备验收。** F6.2h 已统一插入 / 替换 / 括号包裹的 UTF-16 编辑边界，新增 3 项 JVM 回归测试；F6.2i 新增 2 项连续编辑测试，覆盖反向选区包裹→替换→退格，以及选区移动→替换→前向删除。编辑状态测试类现有 18 项测试方法，F6.2i 测试提交 `15646adebe6bad63c7768e5d6e983e1495d03d03`。Build #566（Run ID `48953822512`）正在验证 F6.2h 提交 `e65a45fa94fc02dadc93ccc8c11a73733a850cf3`，不包含 F6.2i 新增测试；F6.2i 仍待后续 CI 验证。PR #92 仍 open、未合并；模拟器 / 真机验收未执行。PR #92 仍 open、未合并；模拟器 / 真机验收未执行。 F6.2a–F6.2e 已实现标准计算器、编辑 / 选区替换、显式系统键盘、长表达式、TalkBack 描述及键盘布局边界约束；F6.2f 新增反向选区与 IME Done 页面级测试源码；F6.2g 修复成对括号包裹反向选区时选区方向被重置的问题，并新增反向选区包裹、反向选区退格和 Unicode 前向删除三个 JVM 测试。生产代码提交 `eb70cf6d5eb4261519eb929b75a81eb3dbdc2fd7`，测试提交 `c44d68ca1f38f5f27139b3fa0cf98e81cc764060`。这两个新提交目前均无可确认的 GitHub Actions 运行记录；Build #557（Run ID `46247397927`）仍是最后一次确认完整 success，不能代表 F6.2f / F6.2g 通过。Activity instrumentation 源码仍未在模拟器 / 真机执行。PR #92 仍 open、未合并，main 不包含本轮修改。目标设备仍需检查真实 TalkBack、焦点顺序、光标 / 选区手柄、IME 返回 / Done、360dp 窄屏和 Dock 避让。
+**当前工作重心：Zhixing Flow F6.2 / UI-1 编辑体验回归。** F6.2h Build #566（Run ID `48953822512`）已完整 success；F6.2i Build #569（Run ID `48954040089`）仍在运行；F6.2j Build #571（Run ID `48954297466`）仍在运行。F6.2j 将空态提示移入 `BasicTextField.decorationBox`，使输入框占据完整输入行宽度，并新增页面级布局断言。CI 仅编译 androidTest 源码，不代表模拟器 / 真机执行。PR #92 仍 open、未合并，设备验收未完成。 F6.2a–i 已完成标准计算器编辑基础、选区 / Unicode 边界与连续编辑测试（编辑状态测试共 18 项）。生产提交 `7cd75cfc0d0a8e3ff41da8991973765c3777c0ab`，页面布局测试提交 `83b6b5e3e74b9e6213097bccfbb3a5c32bbcd15b`。
 
 ---
 
