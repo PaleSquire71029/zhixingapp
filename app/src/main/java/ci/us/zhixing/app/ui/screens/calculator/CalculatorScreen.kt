@@ -271,17 +271,6 @@ internal fun CalculatorScreen(
                             .heightIn(min = 56.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        if (editorState.text.isEmpty()) {
-                            Text(
-                                text = "输入表达式",
-                                style = TextStyle(
-                                    fontSize = 27.sp,
-                                    lineHeight = 36.sp,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                color = ZhixingTheme.colors.onSurfaceVariant.copy(alpha = 0.55f),
-                            )
-                        }
                         BasicTextField(
                             value = fieldValue,
                             onValueChange = { updated ->
@@ -317,6 +306,26 @@ internal fun CalculatorScreen(
                                 textAlign = TextAlign.End,
                             ),
                             cursorBrush = SolidColor(ZhixingTheme.colors.primary),
+                            decorationBox = { innerTextField ->
+                                androidx.compose.foundation.layout.Box(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    contentAlignment = Alignment.CenterEnd,
+                                ) {
+                                    if (editorState.text.isEmpty()) {
+                                        Text(
+                                            text = "输入表达式",
+                                            style = TextStyle(
+                                                fontSize = 27.sp,
+                                                lineHeight = 36.sp,
+                                                fontWeight = FontWeight.Medium,
+                                                textAlign = TextAlign.End,
+                                            ),
+                                            color = ZhixingTheme.colors.onSurfaceVariant.copy(alpha = 0.55f),
+                                        )
+                                    }
+                                    innerTextField()
+                                }
+                            },
                         )
                     }
                 }
