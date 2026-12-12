@@ -117,6 +117,43 @@ class CalculatorEditorStateTest {
     }
 
     @Test
+    fun wrappingReverseSelectionPreservesItsDirectionInsideParentheses() {
+        val result = CalculatorEditorReducer.reduce(
+            CalculatorEditorState(text = "2+3", selectionStart = 3, selectionEnd = 0),
+            CalculatorEditorAction.InsertParentheses,
+        )
+
+        assertEquals("(2+3)", result.text)
+        assertEquals(4, result.selectionStart)
+        assertEquals(1, result.selectionEnd)
+        assertTrue(result.hasSelection)
+    }
+
+    @Test
+    fun backspaceDeletesReverseSelectedRange() {
+        val result = CalculatorEditorReducer.reduce(
+            CalculatorEditorState(text = "12345", selectionStart = 4, selectionEnd = 1),
+            CalculatorEditorAction.Backspace,
+        )
+
+        assertEquals("15", result.text)
+        assertEquals(1, result.selectionStart)
+        assertEquals(1, result.selectionEnd)
+    }
+
+    @Test
+    fun forwardDeleteRemovesSurrogatePairAsOneUnicodeCodePoint() {
+        val result = CalculatorEditorReducer.reduce(
+            CalculatorEditorState(text = "1😀2", selectionStart = 1),
+            CalculatorEditorAction.DeleteForward,
+        )
+
+        assertEquals("12", result.text)
+        assertEquals(1, result.selectionStart)
+        assertEquals(1, result.selectionEnd)
+    }
+
+    @Test
     fun clearResetsTextAndSelectionAndEmptyInsertionIsANoOp() {
         val state = CalculatorEditorState(text = "123", selectionStart = 1, selectionEnd = 2)
         val cleared = CalculatorEditorReducer.reduce(state, CalculatorEditorAction.Clear)
