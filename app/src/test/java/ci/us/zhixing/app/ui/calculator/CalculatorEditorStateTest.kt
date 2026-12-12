@@ -199,24 +199,24 @@ class CalculatorEditorStateTest {
             CalculatorEditorAction.InsertParentheses,
         )
         assertEquals("1(2+3)4", wrapped.text)
-        assertEquals(6, wrapped.selectionStart)
-        assertEquals(3, wrapped.selectionEnd)
+        assertEquals(5, wrapped.selectionStart)
+        assertEquals(2, wrapped.selectionEnd)
 
         val replaced = CalculatorEditorReducer.reduce(
             wrapped,
             CalculatorEditorAction.InsertText("x"),
         )
         assertEquals("1(x)4", replaced.text)
-        assertEquals(4, replaced.selectionStart)
-        assertEquals(4, replaced.selectionEnd)
+        assertEquals(3, replaced.selectionStart)
+        assertEquals(3, replaced.selectionEnd)
 
         val deleted = CalculatorEditorReducer.reduce(
             replaced,
             CalculatorEditorAction.Backspace,
         )
         assertEquals("1()4", deleted.text)
-        assertEquals(3, deleted.selectionStart)
-        assertEquals(3, deleted.selectionEnd)
+        assertEquals(2, deleted.selectionStart)
+        assertEquals(2, deleted.selectionEnd)
     }
 
     @Test
