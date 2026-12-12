@@ -379,7 +379,7 @@ class ZhixingAppShellNavigationIntegrationTest {
         field.assertTextEquals("9$expression")
 
         // Move to the logical end and append without losing the existing expression.
-        field.performTextInputSelection(TextRange(expression.length + 1))
+        field.performTextInputSelection(TextRange(expression.length + 1, expression.length + 1))
         composeRule.onNodeWithTag("calculator-key-digit-8").performClick()
         field.assertTextEquals("9${expression}8")
     }
