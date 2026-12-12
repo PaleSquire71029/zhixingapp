@@ -10,7 +10,7 @@
 
 ## 1. 先看结论
 
-本项目采用 Android 原生 Kotlin + Jetpack Compose，普通本地计算不强制登录；Zhixing Flow F0–F3、F4.1–F4.5 与 F5.1–F5.5 均有 CI 通过记录。F5 页面已迁入 `ui/screens/...`；单位换算仍保留原 Presenter / Formatter / Domain 和五组 `rememberSaveable` 状态，设备验收另行进行。F6.1 已完成计算器真实代码基线盘点；F6.2a–F6.2e 已完成标准计算器首版、编辑状态 / Presenter、选区替换、显式系统键盘、长表达式、TalkBack 描述和布局边界回归约束。F6.2f 新增反向选区 / IME Done 页面级 instrumentation 测试；F6.2g 修复括号包裹反向选区时的方向丢失，并新增反向包裹、反向选区退格、Unicode 代理对前向删除 3 项 JVM 测试；F6.2h 统一插入 / 替换 / 括号包裹的 UTF-16 码点边界，并新增 3 项 JVM 测试。F6.2h 生产代码提交 `f98d9cfcbfafb0dfe350f17cd934b8da1eee1722`，测试提交 `e65a45fa94fc02dadc93ccc8c11a73733a850cf3`；F6.2i 新增 2 项连续编辑 JVM 测试，提交 `15646adebe6bad63c7768e5d6e983e1495d03d03`，编辑状态测试类现有 18 项测试方法。Build #566（Run ID `48953822512`）正在验证 F6.2h 提交，不含 F6.2i 新测试；F6.2i 待后续 CI 验证。Build #557（Run ID `46247397927`）仍是最后一次确认完整 success，Artifact 15304079106；CI 只编译 androidTest 源码，没有运行模拟器或真机测试。当前剩余重点是确认新测试编译 / 运行，再进行真实焦点 / 朗读、选区手柄、IME Done / 返回、360dp 窄屏与 Dock 避让设备验收。PR #92 仍 open，以上 UI 尚未合并 main。
+本项目采用 Android 原生 Kotlin + Jetpack Compose，普通本地计算不强制登录。Zhixing Flow F0–F3、F4.1–F4.5 与 F5.1–F5.5 已有 CI 通过记录。F6.2a–i 已完成标准计算器编辑基础、选区 / Unicode 边界和连续编辑测试（编辑状态测试共 18 项）。Build #566 已完整 success，验证 F6.2h；Build #569 仍在验证 F6.2i。F6.2j 修复空表达式占位提示挤压输入框宽度的问题，并增加 Activity instrumentation 布局断言；Build #571 正在验证。当前 CI 只编译 androidTest 源码，不执行模拟器；设备验收未完成。PR #92 仍 open、未合并 main。
 
 **本文件是开发与交接方法手册，不是进度账本。** 当前代码实现、构建 / Artifact、真机验收和下一步只在 [IMPLEMENTATION_STATUS.md](./IMPLEMENTATION_STATUS.md) 记录；当前计算器任务顺序以 [CALCULATOR_UI_FIRST_ROADMAP.md](./CALCULATOR_UI_FIRST_ROADMAP.md) 为准；既有 C0–C8 数学内核的算法契约和历史验收见 [CALCULATOR_CORE_MIGRATION_PLAN.md](./CALCULATOR_CORE_MIGRATION_PLAN.md)。长期产品范围见 [ANDROID_APP_MASTER_PLAN.md](./ANDROID_APP_MASTER_PLAN.md) 与各专项规划。
 
@@ -966,3 +966,15 @@ C8.4 新增数据存储 10 项和角度 6 项，使单位目录达到八类、76
 当前只完成 CI 构建与单元测试；没有执行模拟器 / 真机仪器测试，iQOO Neo5 活力版上的视觉、输入法、滚动和触控仍待验收。
 
 **下一步：** C8.8.2 完善复制结果与输入 / 无障碍边界，并进行目标真机验收。
+
+
+## 交接更新（2026-12-12：F6.2j）
+
+当前任务已推进到 F6.2j：将“输入表达式”提示移入 `BasicTextField.decorationBox`，确保空态输入框占据完整输入行宽度；不增加外层横向滚动。新增页面级 instrumentation 测试源码，检查空态输入框的起点和宽度。
+
+- F6.2h Build #566（Run ID `48953822512`）：完整 success。
+- F6.2i Build #569（Run ID `48954040089`）：仍在运行。
+- F6.2j Build #571（Run ID `48954297466`）：仍在运行。
+- 生产提交：`7cd75cfc0d0a8e3ff41da8991973765c3777c0ab`；测试提交：`83b6b5e3e74b9e6213097bccfbb3a5c32bbcd15b`。
+- androidTest 仅编译，未启动模拟器；设备验收仍待长表达式首尾光标 / 可见性、TalkBack、IME、选区手柄、360dp 窄屏和 Dock 避让。
+- PR #92 仍 open、未合并；所有改动仅在 `docs/ui-first-calculator-roadmap`。
