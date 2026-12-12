@@ -8,7 +8,7 @@
 
 本文定义 UI 框架稳定后的计算器页面与功能迁移顺序。**前置条件是先完成 [ZHIXING_DESIGN_SYSTEM_REBUILD_PLAN.md](./ZHIXING_DESIGN_SYSTEM_REBUILD_PLAN.md) 的 F0–F7。** 当前阶段任务优先级和真实完成状态以 [IMPLEMENTATION_STATUS.md](./IMPLEMENTATION_STATUS.md) 为准；已有数学算法契约和历史实现细节仍由 [CALCULATOR_CORE_MIGRATION_PLAN.md](./CALCULATOR_CORE_MIGRATION_PLAN.md) 维护。
 
-> **当前状态（核对至 2026-12-12）：** Zhixing Flow F0–F3、F4.1–F4.5 与 F5.1–F5.5 均已有代码与 CI 验证；F3 设备体验由用户确认无问题。F6.1 / UI-0 审计已完成；F6.2 / UI-1 标准计算器、选区替换、显式系统键盘、长表达式、TalkBack 标签和键盘布局约束已实现；Build #557（Run ID `46247397927`）是 F6.2e 最后一次确认成功的 CI。F6.2f 新增反向选区 / IME Done 页面测试源码；F6.2g 修复括号包裹反向选区时方向丢失，并新增 3 项 JVM 测试；F6.2h 统一插入 / 替换 / 包裹的 UTF-16 码点边界，并新增 3 项 JVM 测试。F6.2f–h 新提交尚无可确认的 Actions 运行结果，不能沿用 Build #557 作为验证。仍需目标设备验收实际焦点、朗读顺序、光标选择手柄、IME 行为、360dp 窄屏和 Dock 避让。数学 Domain 保持稳定，不新增 C5.19 等题型。
+> **当前状态（核对至 2026-12-12）：** Zhixing Flow F0–F3、F4.1–F4.5 与 F5.1–F5.5 均已有代码与 CI 验证；F3 设备体验由用户确认无问题。F6.1 / UI-0 审计已完成；F6.2 / UI-1 标准计算器、选区替换、显式系统键盘、长表达式、TalkBack 标签和键盘布局约束已实现；Build #557（Run ID `46247397927`）是 F6.2e 最后一次确认成功的 CI。F6.2f 新增反向选区 / IME Done 页面测试源码；F6.2g 修复括号包裹反向选区时方向丢失，并新增 3 项 JVM 测试；F6.2h 统一插入 / 替换 / 包裹的 UTF-16 码点边界，并新增 3 项 JVM 测试；F6.2i 新增 2 项连续编辑回归测试，编辑状态测试共 18 项。Build #566（Run ID `48953822512`）正在验证 F6.2h 提交，不包含 F6.2i 新增测试；F6.2i 仍待后续 CI。仍需目标设备验收实际焦点、朗读顺序、光标选择手柄、IME 行为、360dp 窄屏和 Dock 避让。数学 Domain 保持稳定，不新增 C5.19 等题型。
 
 ---
 
