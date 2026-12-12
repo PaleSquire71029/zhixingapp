@@ -764,3 +764,13 @@ F6.1 / **UI-0：代码与页面基线盘点** 已完成。F6.2 / **UI-1：标准
 - 新增 Activity instrumentation 测试源码，断言空态输入框起点和宽度；CI 仅编译源码，未执行模拟器。
 - 生产提交 `7cd75cfc0d0a8e3ff41da8991973765c3777c0ab`；测试提交 `83b6b5e3e74b9e6213097bccfbb3a5c32bbcd15b`。
 - Build #571（Run ID `48954297466`）正在验证；Build #566 已通过，Build #569 仍在验证 F6.2i。
+
+
+### F6.2k — 长表达式首尾编辑回归（2026-12-12）
+
+- 新增页面级 instrumentation 测试源码：构造 20 位表达式，selection 移至开头插入数字，再移至末尾追加数字，验证两端编辑都保留完整文本。
+- 使用已有 `performTextInputSelection(TextRange)`，没有改生产 UI 或添加额外滚动状态；水平滚动和 caret 是否实际可见仍依赖 Compose 内建行为及设备验收。
+- 同步修正 F6.2i 反向选区测试 offset：包裹后 5→2，替换后 caret 3，退格后 caret 2。生产 reducer 不变。
+- 测试修正提交 `86f7c4d44781efec0aebdb417887cf6d8bc54e32`；F6.2k 测试提交 `ed0099644f303116434b386139b75d27ba1b0c2b`。
+- Build #577 / #578 / #579 分别验证 offset 修正、长表达式测试初版及最终 TextRange 写法，均待 CI 最终结果。Build #576 是 Compose Gradle 插件解析失败，不是代码测试结果。
+- 当前下一步：确认 #577–#579；若通过，继续检查 caret 可见性与窄屏行为。instrumentation 源码编译不等于模拟器 / 真机执行。
