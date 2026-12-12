@@ -362,3 +362,11 @@ F6.2i 的 Build #569（Run ID `48954040089`）失败，唯一失败项是新增�
 - [知行 AI 及项目交接文档](https://github.com/PaleSquire71029/zhixing_ai)
 
 旧仓库只作为算法、接口、数据结构、字体和功能样例的参考。新 App 界面与交互使用 Android 原生实现，不把旧网页整体放进 WebView。
+
+
+### 2026-12-12 计算器编辑器继续推进（F6.2i 修正 / F6.2k）
+
+- F6.2i 连续编辑测试的 selection offset 预期已按 reducer 实际语义校正：反向选区包裹后选区应位于括号内部（5→2），替换后光标为 3，退格后为 2。修正提交 `86f7c4d44781efec0aebdb417887cf6d8bc54e32`。
+- F6.2k 新增长表达式首尾编辑页面级 instrumentation 测试源码：先输入 20 位表达式，将 selection 移到开头插入数字，再移到末尾追加数字，检查完整表达式不丢失。测试提交 `ed0099644f303116434b386139b75d27ba1b0c2b`。
+- Build #577（Run ID `48954883401`）验证 F6.2i offset 修正；#578（`48954917749`）验证 F6.2k 测试初版；#579（`48954925040`）验证明确的末尾 TextRange 写法，当前均未取得最终结果。此前 #576 失败于 Gradle 插件 `org.jetbrains.kotlin.plugin.compose:2.4.21` 解析，不是 Kotlin 编译或测试失败。
+- instrumentation 仅源码编译，未运行模拟器；长表达式实际横向滚动与 caret 可见性仍需模拟器 / 真机验收。
