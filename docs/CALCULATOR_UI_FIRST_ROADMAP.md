@@ -750,4 +750,13 @@ UI 只负责呈现；状态的判定来源是 domain / adapter 的明确结果�
 
 ### 当前下一步
 
-F6.1 / **UI-0：代码与页面基线盘点** 已完成。F6.2 / **UI-1：标准计算器、编辑增强、系统键盘入口、TalkBack 描述和布局回归约束** 已由 Build #557 验证。下一步不再重复实现这些功能，而是进行目标设备验收：真实 TalkBack 焦点 / 朗读、光标 / 选区手柄、IME Done / 返回、长表达式浏览、360dp 窄屏和 Dock / 系统安全区避让。Activity instrumentation 测试源码只完成编译，没有在模拟器 / 真机执行。设备验收通过后再进入 UI-2 科学输入；在 UI-10 完成前不主动开启 C5.19 等数学扩展任务。
+F6.1 / **UI-0：代码与页面基线盘点** 已完成。F6.2 / **UI-1：标准计算器与编辑体验** 已推进至 F6.2j。Build #566 已通过；Build #569（F6.2i）和 #571（F6.2j）仍运行中。F6.2j 修复空态提示挤压输入框触控宽度的问题，并新增布局 instrumentation 断言；BasicTextField 仍使用 Compose 单行输入内建水平滚动。CI 只编译 instrumentation 测试源码，不代表模拟器 / 真机执行。下一步确认两个 CI 结果，再补长表达式首尾光标定位 / caret 可见性回归，并继续检查 360dp 窄屏和目标设备 TalkBack、IME、选区手柄与 Dock 避让。UI-1 设备验收完成前不进入 UI-2，也不主动开启 C5.19。
+
+
+### F6.2j — 空态表达式栏完整宽度（2026-12-12）
+
+- 将占位提示放入 `BasicTextField.decorationBox`，不再作为输入行内独立兄弟控件；输入框在空状态仍覆盖整行。
+- 不引入外层横向滚动，继续使用 `BasicTextField(singleLine = true)` 内建水平滚动。
+- 新增 Activity instrumentation 测试源码，断言空态输入框起点和宽度；CI 仅编译源码，未执行模拟器。
+- 生产提交 `7cd75cfc0d0a8e3ff41da8991973765c3777c0ab`；测试提交 `83b6b5e3e74b9e6213097bccfbb3a5c32bbcd15b`。
+- Build #571（Run ID `48954297466`）正在验证；Build #566 已通过，Build #569 仍在验证 F6.2i。
