@@ -81,8 +81,11 @@ internal object CalculatorEditorReducer {
         state: CalculatorEditorState,
         replacement: String,
     ): CalculatorEditorState {
-        val start = state.selectionMin
-        val end = state.selectionMax
+        val (start, end) = codePointSafeRange(
+            state.text,
+            state.selectionMin,
+            state.selectionMax,
+        )
         val nextText = buildString(state.text.length - (end - start) + replacement.length) {
             append(state.text, 0, start)
             append(replacement)
@@ -150,6 +153,32 @@ internal object CalculatorEditorReducer {
         )
     }
 
+    /**
+     * Expands edit boundaries that split a UTF-16 surrogate pair so edits
+     * never leave an unpaired surrogate in the expression.
+     */
+    private fun codePointSafeRange(
+        text: String,
+        start: Int,
+        end: Int,
+    ): Pair<Int, Int> {
+        var safeStart = start
+        var safeEnd = end
+        if (safeStart > 0 && safeStart < text.length &&
+            text[safeStart - 1].isHighSurrogate() &&
+            text[safeStart].isLowSurrogate()
+        ) {
+            safeStart--
+        }
+        if (safeEnd > 0 && safeEnd < text.length &&
+            text[safeEnd - 1].isHighSurrogate() &&
+            text[safeEnd].isLowSurrogate()
+        ) {
+            safeEnd++
+        }
+        return safeStart to safeEnd
+    }
+
     private fun previousCodePointBoundary(text: String, offset: Int): Int {
         val previous = offset - 1
         return if (previous > 0 &&
@@ -173,8 +202,11 @@ internal object CalculatorEditorReducer {
         }
 
     private fun insertParentheses(state: CalculatorEditorState): CalculatorEditorState {
-        val start = state.selectionMin
-        val end = state.selectionMax
+        val (start, end) = codePointSafeRange(
+            state.text,
+            state.selectionMin,
+            state.selectionMax,
+        )
         val selected = state.text.substring(start, end)
         val wrapped = "($selected)"
         val nextText = buildString(state.text.length + 2) {
@@ -183,7 +215,7 @@ internal object CalculatorEditorReducer {
             append(state.text, end, state.text.length)
         }
 
-        return if (state.hasSelection) {
+        return if (state.hasSelection || start != end) {
             val innerStart = start + 1
             val innerEnd = innerStart + selected.length
             CalculatorEditorState(
