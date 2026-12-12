@@ -363,6 +363,28 @@ class ZhixingAppShellNavigationIntegrationTest {
     }
 
     @Test
+    fun longExpressionCanBeEditedAtBothHorizontalExtremes() {
+        composeRule.onNode(tab("计算")).performClick()
+        val field = composeRule.onNodeWithTag("calculator-expression-field")
+        val expression = "12345678901234567890"
+
+        expression.forEach { digit ->
+            composeRule.onNodeWithTag("calculator-key-digit-$digit").performClick()
+        }
+        field.assertTextEquals(expression)
+
+        // Move to the logical start of a long, horizontally overflowing expression.
+        field.performTextInputSelection(TextRange(0, 0))
+        composeRule.onNodeWithTag("calculator-key-digit-9").performClick()
+        field.assertTextEquals("9$expression")
+
+        // Move to the logical end and append without losing the existing expression.
+        field.performTextInputSelection(TextRange(expression.length + 1))
+        composeRule.onNodeWithTag("calculator-key-digit-8").performClick()
+        field.assertTextEquals("9${expression}8")
+    }
+
+    @Test
     fun calculatorEmptyExpressionFieldUsesTheFullInputRowForTouchAndLayout() {
         composeRule.onNode(tab("计算")).performClick()
 
