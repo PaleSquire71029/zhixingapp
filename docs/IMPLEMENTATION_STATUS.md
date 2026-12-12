@@ -13,7 +13,7 @@
 
 ## 1. 当前项目状态
 
-**当前进度（核对至 2026-12-12）：** 数学内核 C0.1–C4.3、C5.1–C5.18、C6.1–C6.2、C7.1–C7.6、C8.1–C8.7 和 F0–F3 / F4.1–F4.5 / F5.1–F5.5 均维持既有基线。F6.2a / F6.2b 标准计算器首版经 Build #549 验证；F6.2c 选区编辑 / 系统键盘 / 长表达式经 Build #551 验证；F6.2d TalkBack 描述经 Build #555 验证；F6.2e 新增 20 键语义、48dp 触控尺寸和面板 / viewport 横向边界回归测试。Build #557（Run ID `46247397927`）完整 success，Artifact 15304079106（31,488,590 bytes，SHA-256 `826bbad880d4e2ad101b9610a702125dd4a22e0a6b90809ae28dd3ba77621de8`）；全量 JVM 测试、Android instrumentation 源码编译、Debug APK 组装和上传均通过。CI 未启动模拟器执行这些 Activity 测试。PR #92 仍 open、未合并，`main` 仍为 `165a0ca2ff77aeae0868d8dbd2087c09cd9e6260`。
+**当前进度（核对至 2026-12-12）：** 数学内核与 Zhixing Flow F0–F5.5 保持既有状态。F6.2a–i 已完成标准计算器编辑基础、选区 / Unicode 边界与连续编辑回归；Build #566 已完整 success，验证 F6.2h。Build #569 正在验证 F6.2i。F6.2j 将空态提示移入 `BasicTextField.decorationBox`，保证输入框覆盖完整输入行，并新增 Activity instrumentation 布局断言；Build #571 正在验证。CI 不启动模拟器执行 instrumentation。PR #92 仍 open、未合并。
 
 | 项目 | 状态 | 说明 |
 |---|---|---|
@@ -28,7 +28,7 @@
 | 单位换算 Domain | C8.1–C8.7 已完成 | 九类目录、76 个线性单位、3 个温度仿射单位、统一入口与旧版兼容性回归 |
 | 原生单位换算页面 | C8.8.2 交互完善已通过 CI；真机验收暂缓 | 完整等式复制、清除、输入中间态 / 长度边界、窄屏纵向选择、TalkBack 语义；Build #428 成功；未执行设备验收 |
 | UI 框架重建 | **F0–F3、F4.1–F4.5、F5.1–F5.5 均通过 CI** | App Shell / 导航回归通过（#525）；工具目录 / 我的 / History / Material Settings / Unit Converter 均已迁移（#528 / #530 / #533 / #536 / #539） |
-| 完整计算器主页面 | **F6.2 / UI-1 实现到 F6.2i，连续编辑测试待 CI** | 标准键盘、正反向选区替换、显式系统键盘、长表达式、TalkBack 标签、20 键 48dp / 横向边界约束已实现；F6.2g 修复反向选区括号包裹方向；F6.2h 统一 Unicode 码点编辑边界；F6.2i 新增 2 项连续编辑 JVM 测试，编辑状态测试共 18 项；Build #566 正在验证 F6.2h 基线，不包含 F6.2i 最新两项测试；设备验收仍待完成 |
+| 完整计算器主页面 | **F6.2 / UI-1 实现到 F6.2j，CI 验证中** | 标准编辑、选区方向 / Unicode 代理对边界和 18 项编辑状态 JVM 测试已提交；F6.2j 修复空态提示挤压输入框宽度的问题并新增布局断言。Build #566 已通过；#569 验证 F6.2i、#571 验证 F6.2j，均仍运行中；设备验收待完成 |
 | 专用数学输入 / QuestionDocument | 分阶段实施 | 先交付基础表达式编辑与应用内键盘；复杂题目文档、嵌套模板和符号搜索排在 UI-9 |
 | 函数图像 UI | 未完成；UI-7 规划中 | 首轮接入现有拟合 / 采样；Compose 曲线、坐标轴、视口和交互待实现 |
 | 化学配平 / 反应预测 | 未迁移 | 需要原生 Kotlin 算法、守恒与条件回归 |
@@ -2515,3 +2515,12 @@ F2 已在 PR #92 的 `docs/ui-first-calculator-roadmap` 分支完成；代码最
 - 本步没有改动生产计算器 UI、CalculatorEditorReducer、MathArithmeticCalculator、数学 Domain、Backdrop、Dock、导航、窗口 Insets 或布局参数；只增加了 Activity 回归测试。
 
 **下一步：** 仍应先在目标设备实测 TalkBack 焦点和朗读、光标 / 选区手柄、IME Done / 返回、长表达式横向浏览、360dp 屏宽、Dock / 系统安全区和触控边界；CI 只编译了 androidTest 源码，没有执行这些断言。设备验收后再进入 UI-2 科学输入，不开启 C5.19 等数学扩展。
+
+
+### 28.25 F6.2j：空态表达式输入栏完整宽度（2026-12-12）
+
+- 将“输入表达式”占位提示从输入行内的独立 Text 移入 `BasicTextField.decorationBox`；输入框在空态覆盖完整输入行，点击空白输入区域也可聚焦。
+- 保留 `singleLine = true` 和 Compose BasicTextField 内建水平滚动；没有添加外层 `horizontalScroll`。
+- 新增 Activity instrumentation 测试源码，检查空态输入框左边界和可用宽度。
+- 生产提交：`7cd75cfc0d0a8e3ff41da8991973765c3777c0ab`；测试提交：`83b6b5e3e74b9e6213097bccfbb3a5c32bbcd15b`。
+- Build #571（Run ID `48954297466`）正在验证；androidTest 尚未在模拟器 / 真机执行。
