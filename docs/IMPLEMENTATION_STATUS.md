@@ -2528,3 +2528,12 @@ F6.2i Build #569（Run ID `48954040089`）因测试断言选区范围与预期�
 - 新增 Activity instrumentation 测试源码，检查空态输入框左边界和可用宽度。
 - 生产提交：`7cd75cfc0d0a8e3ff41da8991973765c3777c0ab`；测试提交：`83b6b5e3e74b9e6213097bccfbb3a5c32bbcd15b`。
 - Build #571（Run ID `48954297466`）正在验证；androidTest 尚未在模拟器 / 真机执行。
+
+
+### 28.27 F6.2k：长表达式首尾编辑回归（2026-12-12）
+
+- F6.2i 测试断言修正：反向选区包裹后 selection offset 应为 5→2；插入替换后光标为 3；退格后光标为 2。修正提交 `86f7c4d44781efec0aebdb417887cf6d8bc54e32`。这是测试预期修正，未改生产 reducer。
+- F6.2k 新增 Activity instrumentation 测试源码：输入 20 位长表达式，将光标移到逻辑开头插入数字，再移到逻辑末尾追加数字，并断言完整表达式保留。测试提交 `ed0099644f303116434b386139b75d27ba1b0c2b`。
+- Build #577（Run ID `48954883401`）验证 F6.2i 修正；#578（`48954917749`）验证 F6.2k 初版；#579（`48954925040`）验证最终 TextRange 写法，均尚未取得最终结果。
+- Build #576 因 Gradle 插件 `org.jetbrains.kotlin.plugin.compose:2.4.21` 未能解析而失败；这属于依赖解析失败，不能归因为本轮代码。
+- CI 不执行模拟器 instrumentation；长表达式横向滚动 / caret 可见性仍需设备验收。
