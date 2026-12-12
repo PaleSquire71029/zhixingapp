@@ -184,10 +184,20 @@ internal object CalculatorEditorReducer {
         }
 
         return if (state.hasSelection) {
+            val innerStart = start + 1
+            val innerEnd = innerStart + selected.length
             CalculatorEditorState(
                 text = nextText,
-                selectionStart = start + 1,
-                selectionEnd = start + 1 + selected.length,
+                selectionStart = if (state.selectionStart <= state.selectionEnd) {
+                    innerStart
+                } else {
+                    innerEnd
+                },
+                selectionEnd = if (state.selectionStart <= state.selectionEnd) {
+                    innerEnd
+                } else {
+                    innerStart
+                },
             )
         } else {
             val caret = start + 1
