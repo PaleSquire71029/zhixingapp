@@ -362,6 +362,26 @@ class ZhixingAppShellNavigationIntegrationTest {
         )
     }
 
+    @Test
+    fun calculatorEmptyExpressionFieldUsesTheFullInputRowForTouchAndLayout() {
+        composeRule.onNode(tab("计算")).performClick()
+
+        val fieldBounds = composeRule.onNodeWithTag("calculator-expression-field")
+            .fetchSemanticsNode().boundsInRoot
+        val surfaceBounds = composeRule.onNodeWithTag("calculator-expression-surface")
+            .fetchSemanticsNode().boundsInRoot
+        val density = composeRule.activity.resources.displayMetrics.density
+
+        assertTrue(
+            "The empty editor should begin at the expression surface's inner leading edge.",
+            fieldBounds.left <= surfaceBounds.left + 24f * density,
+        )
+        assertTrue(
+            "The empty editor should retain nearly the full inner width.",
+            fieldBounds.width >= surfaceBounds.width - 80f * density,
+        )
+    }
+
     private fun pressAndroidBack() {
         composeRule.runOnUiThread {
             composeRule.activity.onBackPressedDispatcher.onBackPressed()
