@@ -1,6 +1,6 @@
 # 知行 Android App 实施状态
 
-> 最后更新：2026-12-08  
+> 最后更新：2026-12-12  
 > 当前仓库：PaleSquire71029/zhixingapp  
 > 默认分支：main  
 > 当前 UI 开发分支：docs/ui-first-calculator-roadmap（PR #92，尚未合并）  
@@ -13,7 +13,7 @@
 
 ## 1. 当前项目状态
 
-**当前进度（核对至 2026-12-08）：** 数学内核 C0.1–C4.3、C5.1–C5.18、C6.1–C6.2、C7.1–C7.6、C8.1–C8.7 和 F0–F3 / F4.1–F4.5 / F5.1–F5.5 均维持既有基线。F6.2a / F6.2b 标准计算器首版经 Build #549 验证；F6.2c 选区编辑 / 系统键盘 / 长表达式经 Build #551 验证；F6.2d TalkBack 描述经 Build #555 验证；F6.2e 新增 20 键语义、48dp 触控尺寸和面板 / viewport 横向边界回归测试。Build #557（Run ID `46247397927`）完整 success，Artifact 15304079106（31,488,590 bytes，SHA-256 `826bbad880d4e2ad101b9610a702125dd4a22e0a6b90809ae28dd3ba77621de8`）；全量 JVM 测试、Android instrumentation 源码编译、Debug APK 组装和上传均通过。CI 未启动模拟器执行这些 Activity 测试。PR #92 仍 open、未合并，`main` 仍为 `165a0ca2ff77aeae0868d8dbd2087c09cd9e6260`。
+**当前进度（核对至 2026-12-12）：** 数学内核 C0.1–C4.3、C5.1–C5.18、C6.1–C6.2、C7.1–C7.6、C8.1–C8.7 和 F0–F3 / F4.1–F4.5 / F5.1–F5.5 均维持既有基线。F6.2a / F6.2b 标准计算器首版经 Build #549 验证；F6.2c 选区编辑 / 系统键盘 / 长表达式经 Build #551 验证；F6.2d TalkBack 描述经 Build #555 验证；F6.2e 新增 20 键语义、48dp 触控尺寸和面板 / viewport 横向边界回归测试。Build #557（Run ID `46247397927`）完整 success，Artifact 15304079106（31,488,590 bytes，SHA-256 `826bbad880d4e2ad101b9610a702125dd4a22e0a6b90809ae28dd3ba77621de8`）；全量 JVM 测试、Android instrumentation 源码编译、Debug APK 组装和上传均通过。CI 未启动模拟器执行这些 Activity 测试。PR #92 仍 open、未合并，`main` 仍为 `165a0ca2ff77aeae0868d8dbd2087c09cd9e6260`。
 
 | 项目 | 状态 | 说明 |
 |---|---|---|
@@ -28,7 +28,7 @@
 | 单位换算 Domain | C8.1–C8.7 已完成 | 九类目录、76 个线性单位、3 个温度仿射单位、统一入口与旧版兼容性回归 |
 | 原生单位换算页面 | C8.8.2 交互完善已通过 CI；真机验收暂缓 | 完整等式复制、清除、输入中间态 / 长度边界、窄屏纵向选择、TalkBack 语义；Build #428 成功；未执行设备验收 |
 | UI 框架重建 | **F0–F3、F4.1–F4.5、F5.1–F5.5 均通过 CI** | App Shell / 导航回归通过（#525）；工具目录 / 我的 / History / Material Settings / Unit Converter 均已迁移（#528 / #530 / #533 / #536 / #539） |
-| 完整计算器主页面 | **F6.2 / UI-1 实现到 F6.2e，回归测试补充中** | 标准键盘、正反向选区替换、显式系统键盘、长表达式、TalkBack 标签、20 键 48dp / 横向边界约束已实现；F6.2f 新增 IME Done 与反向选区页面级测试源码，待新 CI 验证；真实设备验收仍待完成 |
+| 完整计算器主页面 | **F6.2 / UI-1 实现到 F6.2g，新单测待 CI** | 标准键盘、正反向选区替换、显式系统键盘、长表达式、TalkBack 标签、20 键 48dp / 横向边界约束已实现；F6.2g 修复括号包裹反向选区的方向丢失，并新增反向选区 / Unicode 删除 JVM 测试；F6.2f 页面级 IME Done / 反向选区测试也待 CI 编译验证；设备验收仍待完成 |
 | 专用数学输入 / QuestionDocument | 分阶段实施 | 先交付基础表达式编辑与应用内键盘；复杂题目文档、嵌套模板和符号搜索排在 UI-9 |
 | 函数图像 UI | 未完成；UI-7 规划中 | 首轮接入现有拟合 / 采样；Compose 曲线、坐标轴、视口和交互待实现 |
 | 化学配平 / 反应预测 | 未迁移 | 需要原生 Kotlin 算法、守恒与条件回归 |
@@ -37,9 +37,9 @@
 | 最新 Debug APK | Build #557 | [Artifact 15304079106](https://github.com/PaleSquire71029/zhixingapp/actions/runs/46247397927/artifacts/15304079106)，31,488,590 bytes；F6.2e 版本；JVM 测试、androidTest 源码编译、APK 组装和上传通过；模拟器 / 真机未执行；PR #92 尚未合并 main |
 | Release AAB | 未开始 | 正式签名与发布构建尚未配置 |
 
-### 当前执行阶段（核对至 2026-12-08）
+### 当前执行阶段（核对至 2026-12-12）
 
-**当前入口为 Zhixing Flow F6.2 / Calculator UI-1 设备验收准备。** F6.2a / F6.2b 已完成标准计算器首版、编辑状态 / Presenter 与五行应用内键盘；F6.2c 已完成选区替换、显式系统键盘和长表达式完整性；F6.2d 已补齐表达式栏、20 个计算键及系统键盘状态的 TalkBack 描述；F6.2e 已增加按键描述、48dp 触控目标、表达式工具栏边界和 viewport 横向边界的自动化回归约束。Build #557（Run ID `46247397927`）完整 success，JVM 全量测试、`:app:compileDebugAndroidTestKotlin`、`:app:assembleDebug` 和 Artifact 上传通过；Artifact 15304079106（31,488,590 bytes，SHA-256 `826bbad880d4e2ad101b9610a702125dd4a22e0a6b90809ae28dd3ba77621de8`）。CI 仅编译 instrumentation 测试源码，没有启动模拟器执行。当前代码阶段已具备上述交互；仍待目标设备验收真实 TalkBack 焦点 / 朗读、光标与选区手柄、IME Done / 返回键、长表达式浏览、360dp 窄屏及 Dock / 系统安全区避让。PR #92 仍 open、尚未合并 main；数学 Domain 保持稳定，不启动 C5.19。
+**当前入口为 Zhixing Flow F6.2 / Calculator UI-1 回归验证与设备验收准备。** F6.2a / F6.2b 已完成标准计算器首版、编辑状态 / Presenter 与五行应用内键盘；F6.2c 已完成选区替换、显式系统键盘和长表达式完整性；F6.2d 已补齐表达式栏、20 个计算键及系统键盘状态的 TalkBack 描述；F6.2e 已增加 48dp 触控目标和面板 / viewport 横向边界回归；F6.2f 新增反向选区替换及 IME Done 页面级测试源码；F6.2g 修复括号包裹反向选区时方向丢失，并新增 3 项 JVM 测试（反向包裹、反向选区退格、Unicode 代理对前向删除）。生产代码提交 `eb70cf6d5eb4261519eb929b75a81eb3dbdc2fd7`，测试提交 `c44d68ca1f38f5f27139b3fa0cf98e81cc764060`。这两个提交均尚无可确认的 GitHub Actions 运行记录；Build #557（Run ID `46247397927`）仍是最后一次确认完整 success，不能代表新改动已通过。CI 之前只编译 instrumentation 测试源码，没有启动模拟器执行。仍待目标设备验收真实 TalkBack 焦点 / 朗读、光标与选区手柄、IME Done / 返回键、长表达式浏览、360dp 窄屏及 Dock / 系统安全区避让。PR #92 仍 open、尚未合并 main；数学 Domain 保持稳定，不启动 C5.19。
 
 ### 28.21 F6.2f：反向选区与 IME Done 页面回归覆盖（2026-12-08）
 
@@ -51,6 +51,16 @@
 - 未修改生产 CalculatorScreen、EditorReducer、Parser / Evaluator、数学 Domain、Backdrop、Dock 或导航；没有执行模拟器 / 真机测试。
 
 **下一步：** 确认 F6.2f 的新增 androidTest 源码编译通过后，再安排目标设备验收真实光标 / 选区手柄、IME Done / 返回、TalkBack 焦点与朗读、360dp 窄屏及 Dock 避让。UI-1 的设备验收完成前，不启动 C5.19 或其他数学扩展。
+
+### 28.22 F6.2g：保留反向选区方向与 Unicode 删除边界（2026-12-12）
+
+- 修复 `CalculatorEditorReducer.insertParentheses`：包裹选区后保持原 selection 方向；反向选区现在仍以反向 TextRange 形式保留在左右括号之间，不再被强制归一为正向。
+- 新增 3 项 JVM 测试：反向选区包裹后保留方向；反向选区退格删除完整选区；前向删除 emoji 代理对时作为一个 Unicode code point 删除。编辑状态测试类现有 13 项测试方法。
+- 生产代码提交：`eb70cf6d5eb4261519eb929b75a81eb3dbdc2fd7`；测试提交：`c44d68ca1f38f5f27139b3fa0cf98e81cc764060`。
+- F6.2f 页面级反向选区 / IME Done 测试源码仍在同一开发分支；本次核对两个 F6.2g 提交均无可确认的 Actions workflow run 或 commit status。Build #557 仅代表此前 F6.2e，不能用作本次改动的 CI 通过证明。
+- 未修改 Parser / Evaluator、数学 Domain、CalculatorScreen、Backdrop、Dock 或导航；未执行模拟器 / 真机验收。
+
+**下一步：** 取得可验证的 CI 结果后，继续检查真实光标手柄、系统键盘返回 / Done、TalkBack 焦点与播报、360dp 窄屏和 Dock 避让；设备验收前不启动 C5.19。
 
 ### 初始工程检查历史快照（非当前进度）
 
